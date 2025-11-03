@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
+
 import {
   Card,
   CardContent,
@@ -7,17 +8,22 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import axios from "@/api/axios";
 import SlideInSection from "@/components/ui/slidein";
 import { Outlet, useNavigate, NavLink } from "react-router-dom";
 import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
 import { Helmet } from "react-helmet";
+import {
+  Navbar,
+  NavBody,
+  NavItems,
+  MobileNav,
+  NavbarLogo,
+  NavbarButton,
+  MobileNavHeader,
+  MobileNavToggle,
+  MobileNavMenu,
+} from "@/components/ui/resizable-navbar";
 
 const ziksir = () => {
   const [darkMode, setDarkMode] = useState(true);
@@ -25,7 +31,31 @@ const ziksir = () => {
   const [showSearchSuggestions, setShowSearchSuggestions] = useState(false);
   const [equipments, setEquipments] = useState([]);
   const [searchQuery, setSearchQuery] = useState("");
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const navigate = useNavigate();
+
+  const wrapperRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (!wrapperRef.current) return;
+      if (!wrapperRef.current.contains(e.target)) {
+        setShowSearchSuggestions(false);
+      }
+    };
+
+    const handleEsc = (e) => {
+      if (e.key === "Escape") setShowSearchSuggestions(false);
+    };
+
+    // mousedown works better than click to beat focus/blur timing issues
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleEsc);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEsc);
+    };
+  }, []);
 
   useEffect(() => {
     const isUserLogin = async () => {
@@ -41,6 +71,13 @@ const ziksir = () => {
     };
     isUserLogin();
   }, []);
+
+  const navItems = [
+    { name: "Home", link: "/" },
+    { name: "About", link: "/about" },
+    { name: "Services", link: "/services" },
+    { name: "Contact", link: "/contact" },
+  ];
 
   // Fetch equipment suggestions for search
   useEffect(() => {
@@ -88,13 +125,16 @@ const ziksir = () => {
     message: "",
   });
 
-  const [showLoginDialog, setShowLoginDialog] = useState(false);
   const [status, setStatus] = useState("idle"); // idle | success | error
   const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
+
+  const filtered = equipments
+    .filter((eq) => eq.name.toLowerCase().includes(searchQuery.toLowerCase()))
+    .slice(0, 5);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -138,132 +178,54 @@ const ziksir = () => {
           content="Book research equipment, consultancy, and prototyping services easily with Ziksir."
         />
         <meta property="og:type" content="website" />
-        <meta
-          property="og:image"
-          content="https://media.licdn.com/dms/image/v2/D4D0BAQGozYe1MZRpxg/company-logo_400_400/B4DZmwZGIcJUAY-/0/1759600994003/ziksir_logo?e=1762387200&v=beta&t=57ZRL-YlbWZrXP5ikx9lChDyxPCmiQrRp120_27HTHQ"
-        />
-        <meta property="og:image:alt" content="Ziksir Logo" />
-        <meta property="og:url" content="https://ziksir.in" />
       </Helmet>
+
       {/* Fixed Header */}
       <header className="fixed top-0 w-full bg-background/95 backdrop-blur-sm border-b border-border z-50">
-        <nav className="container mx-auto px-4 py-4 flex items-center justify-between">
-          {/* Logo */}
-          <button
-            onClick={() => {
-              navigate("/");
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
-            className="ml-2 sm:ml-4 font-sans text-2xl sm:text-3xl md:text-4xl font-bold text-primary font-open-sans"
-          >
-            ziksir
-          </button>
-
-          {/* Search Bar */}
-          <div className="relative hidden md:flex items-center w-full max-w-2xl mx-8">
-            <div className="flex items-center w-full rounded-full border border-gray-300 shadow-sm hover:shadow-md transition bg-white px-2 py-1">
-              <input
-                type="text"
-                placeholder="Search equipments..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                onFocus={() => setShowSearchSuggestions(true)}
-                className="flex-1 px-4 py-2 bg-transparent focus:outline-none text-gray-700"
-              />
-              <button
-                className="bg-primary text-white px-6 py-2 rounded-full ml-2 hover:bg-primary/90 transition"
-                onClick={() => {
-                  navigate(`/search?query=${searchQuery}`);
-                  setShowSearchSuggestions(false);
-                }}
-              >
-                Search
-              </button>
-            </div>
-
-            {/* Suggestions Dropdown */}
-            {showSearchSuggestions && (
-              <div className="absolute top-full mt-2 bg-white border rounded-xl shadow-xl w-full z-50">
-                <ul className="divide-y divide-gray-100">
-                  <li
-                    className="px-4 py-3 flex items-center gap-3 hover:bg-gray-50 cursor-pointer"
-                    onClick={() => {
-                      navigator.geolocation.getCurrentPosition((pos) => {
-                        navigate(
-                          `/search?lat=${pos.coords.latitude}&lng=${pos.coords.longitude}`
-                        );
-                      });
-                      setShowSearchSuggestions(false);
-                    }}
-                  >
-                    <i className="fas fa-location-dot text-primary"></i>
-                    <span>Nearby – Find equipments around you</span>
-                  </li>
-                  {equipments
-                    .filter((eq) =>
-                      eq.name.toLowerCase().includes(searchQuery.toLowerCase())
-                    )
-                    .slice(0, 5)
-                    .map((eq) => (
-                      <li
-                        key={eq._id}
-                        className="px-4 py-3 hover:bg-gray-50 cursor-pointer"
-                        onClick={() => {
-                          navigate(`/search?equipment=${eq._id}`);
-                          setShowSearchSuggestions(false);
-                        }}
-                      >
-                        {eq.name} – {eq.location}
-                      </li>
-                    ))}
-                </ul>
-              </div>
-            )}
-          </div>
-
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            {["features", "process", "pricing", "contact"].map((sec) => (
-              <button
-                key={sec}
-                onClick={() => scrollToSection(sec)}
-                className="text-foreground hover:text-accent transition-colors"
-              >
-                {sec.charAt(0).toUpperCase() + sec.slice(1)}
-              </button>
-            ))}
-            <Button
-              onClick={() => (window.location.href = "/auth")}
-              variant="default"
-              size="sm"
-            >
-              <i className="fas fa-sign-in-alt mr-2"></i>
+        <Navbar className="container mx-auto px-4 sm:px-6 lg:px-8 py-2">
+          <NavBody>
+            <NavbarLogo />
+            <NavItems items={navItems} />
+            <NavbarButton href="/auth" className="ml-4">
               Login
-            </Button>
-          </div>
+            </NavbarButton>
+          </NavBody>
+          {/* Mobile Navigation */}
+          <MobileNav>
+            <MobileNavHeader>
+              <NavbarLogo />
+              <MobileNavToggle
+                isOpen={isMobileMenuOpen}
+                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              />
+            </MobileNavHeader>
 
-          {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center space-x-2">
-            <Button
-              onClick={() => (window.location.href = "/auth")}
-              variant="default"
-              size="sm"
-              className="text-xs px-3 py-1"
+            <MobileNavMenu
+              isOpen={isMobileMenuOpen}
+              onClose={() => setIsMobileMenuOpen(false)}
             >
-              <i className="fas fa-sign-in-alt"></i>
-            </Button>
-            <Button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              variant="outline"
-              size="sm"
-              className="text-xs px-3 py-1"
-            >
-              <i
-                className={`fas ${mobileMenuOpen ? "fa-times" : "fa-bars"}`}
-              ></i>
-            </Button>
-          </div>
-        </nav>
+              {navItems.map((item, idx) => (
+                <a
+                  key={`mobile-link-${idx}`}
+                  href={item.link}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="relative text-neutral-600 dark:text-neutral-300"
+                >
+                  <span className="block">{item.name}</span>
+                </a>
+              ))}
+              <div className="flex w-full flex-col gap-4">
+                <NavbarButton
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  variant="primary"
+                  className="w-full"
+                >
+                  Login
+                </NavbarButton>
+              </div>
+            </MobileNavMenu>
+          </MobileNav>
+        </Navbar>
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
@@ -289,7 +251,9 @@ const ziksir = () => {
           </div>
         )}
       </header>
+
       {/* Hero Section */}
+
       <section className="pt-20 sm:pt-24 pb-8 sm:pb-10 px-4">
         <div className="container mx-auto text-center">
           <div className="max-w-4xl mx-auto">
@@ -302,7 +266,99 @@ const ziksir = () => {
             </p>
           </div>
         </div>
+        {/*search bar */}
+        <div
+          ref={wrapperRef}
+          className="relative md:flex items-center w-screen flex-row justify-center"
+        >
+          <div className="flex items-center w-[60%] rounded-full border border-gray-300 shadow-sm hover:shadow-md transition bg-white px-2 py-1 justify-center">
+            <input
+              type="text"
+              placeholder="Search equipments..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              onFocus={() => setShowSearchSuggestions(true)}
+              className="flex-1 px-4 py-2 bg-transparent focus:outline-none text-gray-700"
+              aria-expanded={showSearchSuggestions}
+              aria-controls="search-suggestions"
+            />
+            <button
+              className="bg-primary text-white px-6 py-2 rounded-full ml-2 hover:bg-primary/90 transition"
+              onClick={() => {
+                navigate(`/search?query=${encodeURIComponent(searchQuery)}`);
+                setShowSearchSuggestions(false);
+              }}
+            >
+              Search
+            </button>
+          </div>
+
+          {/* Suggestions Dropdown */}
+          {showSearchSuggestions && (
+            <div
+              id="search-suggestions"
+              className="absolute top-full mt-2 bg-white border rounded-xl shadow-xl w-[60%] z-50"
+              // prevent clicks inside dropdown from bubbling up (optional)
+              onMouseDown={(e) => e.stopPropagation()}
+            >
+              {/* Close (X) button */}
+              <button
+                type="button"
+                onClick={() => setShowSearchSuggestions(false)}
+                className="absolute right-2 top-2 p-1 rounded-md hover:bg-gray-100"
+                aria-label="Close suggestions"
+                title="Close"
+              >
+                {/* Font Awesome X icon (ya simple × text) */}
+                <i className="fas fa-xmark"></i>
+                {/* fallback: <span className="text-lg leading-none">×</span> */}
+              </button>
+
+              <ul className="divide-y divide-gray-100 pt-10">
+                <li
+                  className="px-4 py-3 flex items-center gap-3 hover:bg-gray-50 cursor-pointer"
+                  onClick={() => {
+                    navigator.geolocation.getCurrentPosition(
+                      (pos) => {
+                        navigate(
+                          `/search?lat=${pos.coords.latitude}&lng=${pos.coords.longitude}`
+                        );
+                        setShowSearchSuggestions(false);
+                      },
+                      // optional: error fallback
+                      () => {
+                        setShowSearchSuggestions(false);
+                      }
+                    );
+                  }}
+                >
+                  <i className="fas fa-location-dot text-primary"></i>
+                  <span>Nearby – Find equipments around you</span>
+                </li>
+
+                {filtered.map((eq) => (
+                  <li
+                    key={eq._id}
+                    className="px-4 py-3 hover:bg-gray-50 cursor-pointer"
+                    onClick={() => {
+                      navigate(`/search?equipment=${eq._id}`);
+                      setShowSearchSuggestions(false);
+                    }}
+                  >
+                    {eq.name} – {eq.location}
+                  </li>
+                ))}
+
+                {/* Optional: No results state */}
+                {filtered.length === 0 && (
+                  <li className="px-4 py-3 text-gray-500">No results</li>
+                )}
+              </ul>
+            </div>
+          )}
+        </div>
       </section>
+
       {/* Institution Logos Section */}
       <section className="bg-gray-900 text-white py-8 sm:py-12 lg:py-16 xl:py-20 px-4">
         <div className="text-center">
@@ -386,6 +442,7 @@ const ziksir = () => {
           </div>
         </div>
       </section>
+
       {/* Features Section */}
       <section
         id="features"
@@ -400,6 +457,7 @@ const ziksir = () => {
               Discover how Ziksir transforms your research experience.
             </p>
           </div>
+          {/* Attractive Feature Highlights */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             <div className="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all border border-blue-100 p-8 flex flex-col items-center text-center">
               <i className="fas fa-rocket text-4xl text-accent mb-4"></i>
@@ -432,12 +490,7 @@ const ziksir = () => {
                 variant="outline"
                 size="sm"
                 className="font-semibold border-blue-700 text-blue-700 hover:bg-blue-50"
-                onClick={() => {
-                  const section = document.getElementById("contact");
-                  if (section) {
-                    section.scrollIntoView({ behavior: "smooth" });
-                  }
-                }}
+                onClick={() => navigate("/auth")}
               >
                 Get Consultancy
               </Button>
@@ -455,33 +508,12 @@ const ziksir = () => {
                 variant="outline"
                 size="sm"
                 className="font-semibold border-blue-700 text-blue-700 hover:bg-blue-50"
-                onClick={() => setShowLoginDialog(true)}
+                onClick={() => navigate("/auth")}
               >
                 Book Now
               </Button>
             </div>
           </div>
-
-          {/* Login Required Dialog */}
-          <Dialog open={showLoginDialog} onOpenChange={setShowLoginDialog}>
-            <DialogContent className="max-w-xs sm:max-w-md">
-              <DialogHeader>
-                <DialogTitle>Login Required</DialogTitle>
-              </DialogHeader>
-              <div className="py-2 text-muted-foreground">
-                You need to login to book slots or request equipment.
-              </div>
-              <Button
-                className="w-full mt-2"
-                onClick={() => {
-                  setShowLoginDialog(false);
-                  window.location.href = "/auth";
-                }}
-              >
-                Login Now
-              </Button>
-            </DialogContent>
-          </Dialog>
 
           {/* NEW: Research Industries & Startups Info Section */}
           <div className="mt-16 bg-white rounded-2xl shadow-lg border border-blue-100 p-8 flex flex-col md:flex-row items-center md:items-start gap-8">
@@ -532,6 +564,7 @@ const ziksir = () => {
           </div>
         </div>
       </section>
+
       {/*Testimonials Section - Client Logos & Feedback */}
       <section className="py-12 sm:py-16 px-4 bg-gradient-to-br from-blue-50 via-white to-blue-100">
         <div className="container mx-auto">
@@ -656,6 +689,7 @@ const ziksir = () => {
           </div>
         </SlideInSection>
       </section>
+
       {/* Testimonials Section */}
       <section className="py-12 sm:py-16 px-4">
         <SlideInSection>
@@ -743,136 +777,9 @@ const ziksir = () => {
           </div>
         </SlideInSection>
       </section>
-      {/* Pricing Section */}
-      {/*
-      <section id="pricing" className="py-12 sm:py-16 bg-gray-900">
-        <SlideInSection>
-          
-  <div className="container mx-auto">
-    <div className="text-center mb-12 sm:mb-16">
-      <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 text-gray-300 px-2">
-        Choose Your Plan
-      </h2>
-      <p className="text-lg sm:text-xl text-gray-400 font-open-sans px-2">
-        Flexible pricing for research teams of all sizes
-      </p>
-    </div>
 
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 px-4">
-      {[
-        {
-          name: "Researcher",
-          price: "₹999",
-          period: "/month",
-          description:
-            "Perfect for individual researchers and small teams",
-          features: [
-            "Access to equipment database",
-            "Basic booking functionality",
-            "Email support",
-            "Usage analytics",
-            "Mobile app access",
-          ],
-          icon: "fas fa-user",
-          popular: false,
-        },
-        {
-          name: "Institution",
-          price: "₹1999",
-          period: "/month",
-          description:
-            "Ideal for departments and research institutions",
-          features: [
-            "Everything in Researcher",
-            "Advanced booking management",
-            "Team collaboration tools",
-            "Priority support",
-            "Custom integrations",
-            "Advanced analytics",
-          ],
-          icon: "fas fa-university",
-          popular: true,
-        },
-        {
-          name: "Enterprise",
-          price: "Custom",
-          period: "",
-          description: "For large organizations with complex needs",
-          features: [
-            "Everything in Institution",
-            "White-label solution",
-            "Dedicated account manager",
-            "24/7 phone support",
-            "Custom development",
-            "SLA guarantees",
-          ],
-          icon: "fas fa-building",
-          popular: false,
-        },
-      ].map((plan, index) => (
-        <Card
-          key={index}
-          className={`relative shadow hover:shadow-xl hover:scale-105 transition-all duration-300 h-full ${
-            plan.popular
-              ? "shadow-lg hover:shadow-2xl hover:scale-110 ring-2 ring-accent scale-105"
-              : ""
-          }`}
-        >
-          {plan.popular && (
-            <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
-              <span className="bg-accent text-accent-foreground px-3 sm:px-4 py-1 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap">
-                Most Popular
-              </span>
-            </div>
-          )}
-          <CardHeader className="text-center pb-4">
-            <div className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-4">
-              <i
-                className={`${plan.icon} text-lg sm:text-xl md:text-2xl text-accent-foreground`}
-              ></i>
-            </div>
-            <CardTitle className="text-xl sm:text-2xl">
-              {plan.name}
-            </CardTitle>
-            <div className="flex items-baseline justify-center">
-              <span className="text-3xl sm:text-4xl font-bold text-foreground">
-                {plan.price}
-              </span>
-              <span className="text-muted-foreground ml-1 text-sm sm:text-base">
-                {plan.period}
-              </span>
-            </div>
-            <CardDescription className="font-open-sans text-sm sm:text-base">
-              {plan.description}
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <ul className="space-y-2 sm:space-y-3 mb-6">
-              {plan.features.map((feature, idx) => (
-                <li
-                  key={idx}
-                  className="flex items-center font-open-sans text-sm sm:text-base"
-                >
-                  <i className="fas fa-check text-accent mr-3 text-sm"></i>
-                  <span className="text-foreground">{feature}</span>
-                </li>
-              ))}
-            </ul>
-            <Button
-              className="w-full text-sm sm:text-base"
-              variant={plan.popular ? "default" : "outline"}
-            >
-              {plan.name === "Enterprise"
-                ? "Contact Sales"
-                : "Get Started"}
-            </Button>
-          </CardContent>
-        </Card>
-      ))}
-    </div>
-  </div>
-        </SlideInSection>
-      </section> */}
+      {/* Pricing Section */}
+
       {/* Contact Section */}
       <section id="contact" className="py-9 sm:py-10 px-4">
         <SlideInSection>
@@ -1109,6 +1016,7 @@ const ziksir = () => {
           </div>
         </SlideInSection>
       </section>
+
       {/* Footer */}
       <footer className="bg-navy py-8 sm:py-12 px-4">
         <div className="container mx-auto">
@@ -1133,7 +1041,7 @@ const ziksir = () => {
                   <i className="fab fa-instagram text-2xl"></i>
                 </a>
                 <a
-                  href="https://www.linkedin.com/company/ziksir/posts/?feedView=all"
+                  href="https://www.linkedin.com/company/yourcompany"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-accent hover:text-foreground transition"
@@ -1239,6 +1147,7 @@ const ziksir = () => {
           </div>
         </div>
       </footer>
+
       {/* Back to Top Button */}
       <button
         onClick={scrollToTop}

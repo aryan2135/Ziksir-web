@@ -2,7 +2,17 @@ import React, { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import axios from "@/api/axios";
 import { useNavigate } from "react-router-dom";
-
+import {
+  Navbar,
+  NavBody,
+  NavItems,
+  MobileNav,
+  NavbarLogo,
+  NavbarButton,
+  MobileNavHeader,
+  MobileNavToggle,
+  MobileNavMenu,
+} from "@/components/ui/resizable-navbar";
 const GOOGLE_MAPS_API_KEY = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
 
 const NAV_ITEMS = [
@@ -15,6 +25,8 @@ const NAV_ITEMS = [
 const PAGE_SIZE = 8;
 
 const SearchPage = () => {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
   const [equipments, setEquipments] = useState([]);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
@@ -45,6 +57,13 @@ const SearchPage = () => {
   };
 
   // Search filter
+  const navItems = [
+    { name: "Home", link: "/" },
+    { name: "About", link: "/about" },
+    { name: "Services", link: "/services" },
+    { name: "Contact", link: "/contact" },
+  ];
+
   const filteredEquipments = equipments.filter(
     (eq) =>
       eq.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -88,90 +107,70 @@ const SearchPage = () => {
     <div className="min-h-screen bg-background font-poppins">
       {/* Fixed Header */}
       <header className="fixed top-0 w-full bg-background/95 backdrop-blur-sm border-b border-border z-50">
-        <nav className="container mx-auto px-4 py-4 flex items-center justify-between">
-          {/* Logo */}
-          <button
-            onClick={() => {
-              navigate("/");
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
-            className="ml-2 sm:ml-4 font-sans text-2xl sm:text-3xl md:text-4xl font-bold text-primary font-open-sans"
-          >
-            ziksir
-          </button>
+        <Navbar className="container mx-auto px-4 sm:px-6 lg:px-8 py-2">
+          <NavBody>
+            <NavbarLogo />
+            <NavItems items={navItems} />
+            <NavbarButton href="/auth" className="ml-4">
+              Login
+            </NavbarButton>
+          </NavBody>
+          {/* Mobile Navigation */}
+          <MobileNav>
+            <MobileNavHeader>
+              <NavbarLogo />
+              <MobileNavToggle
+                isOpen={isMobileMenuOpen}
+                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              />
+            </MobileNavHeader>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            {NAV_ITEMS.map((item) => (
-              <button
-                key={item.section}
-                onClick={() => scrollToSection(item.section)}
-                className={`text-foreground hover:text-accent transition-colors font-semibold ${
-                  activeSection === item.section
-                    ? "underline underline-offset-4 text-primary"
-                    : ""
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
-            <Button
-              onClick={() => navigate("/auth")}
-              variant="default"
-              size="sm"
-              className="ml-2"
+            <MobileNavMenu
+              isOpen={isMobileMenuOpen}
+              onClose={() => setIsMobileMenuOpen(false)}
             >
-              <i className="fas fa-sign-in-alt mr-2"></i>
-              Login / Signup
-            </Button>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center space-x-2">
-            <Button
-              onClick={() => navigate("/auth")}
-              variant="default"
-              size="sm"
-              className="text-xs px-3 py-1"
-            >
-              <i className="fas fa-sign-in-alt"></i>
-            </Button>
-            <Button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              variant="outline"
-              size="sm"
-              className="text-xs px-3 py-1"
-            >
-              <i
-                className={`fas ${mobileMenuOpen ? "fa-times" : "fa-bars"}`}
-              ></i>
-            </Button>
-          </div>
-        </nav>
+              {navItems.map((item, idx) => (
+                <a
+                  key={`mobile-link-${idx}`}
+                  href={item.link}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="relative text-neutral-600 dark:text-neutral-300"
+                >
+                  <span className="block">{item.name}</span>
+                </a>
+              ))}
+              <div className="flex w-full flex-col gap-4">
+                <NavbarButton
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  variant="primary"
+                  className="w-full"
+                >
+                  Login
+                </NavbarButton>
+              </div>
+            </MobileNavMenu>
+          </MobileNav>
+        </Navbar>
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
           <div className="md:hidden bg-background border-t border-border">
             <div className="container mx-auto px-4 py-4 space-y-3">
-              {NAV_ITEMS.map((item) => (
+              {["features", "process", "pricing", "contact"].map((sec) => (
                 <button
-                  key={item.section}
-                  onClick={() => scrollToSection(item.section)}
-                  className={`block w-full text-left text-foreground hover:text-accent transition-colors py-2 px-3 rounded-md hover:bg-secondary font-semibold ${
-                    activeSection === item.section
-                      ? "underline underline-offset-4 text-primary"
-                      : ""
-                  }`}
+                  key={sec}
+                  onClick={() => scrollToSection(sec)}
+                  className="block w-full text-left text-foreground hover:text-accent transition-colors py-2 px-3 rounded-md hover:bg-secondary"
                 >
-                  {item.label}
+                  {sec.charAt(0).toUpperCase() + sec.slice(1)}
                 </button>
               ))}
               <button
-                onClick={() => navigate("/auth")}
-                className="block w-full text-left text-foreground hover:text-accent transition-colors py-2 px-3 rounded-md hover:bg-secondary font-semibold"
+                onClick={() => (window.location.href = "/auth")}
+                className="block w-full text-left text-foreground hover:text-accent transition-colors py-2 px-3 rounded-md hover:bg-secondary"
               >
                 <i className="fas fa-sign-in-alt mr-2"></i>
-                Login / Signup
+                Login
               </button>
             </div>
           </div>
@@ -179,9 +178,9 @@ const SearchPage = () => {
       </header>
 
       {/* Main Content */}
-      <div className="pt-28 pb-8 px-2 sm:px-4 flex flex-col-reverse md:flex-row gap-6 md:gap-8">
+      <div className="pt-28 pb-8 px-2 sm:px-4 flex flex-col-reverse md:flex-row gap-6 md:gap-8 items-center justify-center">
         {/* Left: Equipments list */}
-        <div className="md:w-2/3 w-full">
+        <div className=" w-[80%]">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 gap-3">
             <h2 className="text-xl sm:text-2xl font-bold text-primary">
               Available Equipments
@@ -309,8 +308,7 @@ const SearchPage = () => {
             </div>
           )}
         </div>
-
-        {/* Right: Map */}
+        {/* Right: Map 
         <div className="md:w-1/3 w-full md:sticky md:top-24 flex mb-0 md:mb-0 h-fit">
           <div className="w-full h-64 sm:h-80 md:h-[400px] lg:h-[500px] max-w-lg mx-auto rounded-lg overflow-hidden shadow-lg border bg-white flex flex-col">
             <div className="p-3 border-b text-primary font-bold text-center text-lg bg-blue-50">
@@ -333,6 +331,7 @@ const SearchPage = () => {
             ></iframe>
           </div>
         </div>
+        */}
       </div>
 
       {/* Equipment Details Modal */}
@@ -362,8 +361,8 @@ const SearchPage = () => {
               {getEquipmentDescription(selectedEquipment)}
             </div>
             <div className="mb-2">
-              <span className="font-semibold">Price:</span> ₹{selectedEquipment.price}{" "}
-              / session
+              <span className="font-semibold">Price:</span> ₹
+              {selectedEquipment.price} / session
             </div>
             {/* Add more fields as needed */}
           </div>
