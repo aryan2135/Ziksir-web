@@ -33,7 +33,7 @@ const ziksir = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const navigate = useNavigate();
-
+  const [isSmall, setIsSmall] = useState(false);
   const wrapperRef = useRef(null);
 
   useEffect(() => {
@@ -58,6 +58,34 @@ const ziksir = () => {
   }, []);
 
   useEffect(() => {
+    const mql = window.matchMedia("(max-width: 640px)");
+    const apply = () => setIsSmall(mql.matches);
+    apply();
+    mql.addEventListener("change", apply);
+    return () => mql.removeEventListener("change", apply);
+  }, []);
+  // Smooth-scroll for any header link with href starting with "#"
+  useEffect(() => {
+    const header = document.querySelector("header");
+    if (!header) return;
+
+    const onClick = (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+
+      const id = a.getAttribute("href").slice(1);
+      const el = document.getElementById(id);
+      if (!el) return;
+
+      e.preventDefault();
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    header.addEventListener("click", onClick);
+    return () => header.removeEventListener("click", onClick);
+  }, []);
+
+  useEffect(() => {
     const isUserLogin = async () => {
       try {
         await axios.get(
@@ -74,11 +102,10 @@ const ziksir = () => {
 
   const navItems = [
     { name: "Home", link: "/" },
-    { name: "About", link: "/about" },
+    { name: "Features", link: "#features" },
     { name: "Services", link: "/services" },
-    { name: "Contact", link: "/contact" },
+    { name: "Contact", link: "#contact" },
   ];
-
   // Fetch equipment suggestions for search
   useEffect(() => {
     const fetchEquipments = async () => {
@@ -182,7 +209,7 @@ const ziksir = () => {
 
       {/* Fixed Header */}
       <header className="fixed top-0 w-full bg-background/95 backdrop-blur-sm border-b border-border z-50">
-        <Navbar className="container mx-auto px-4 sm:px-6 lg:px-8 py-2">
+        <Navbar className="">
           <NavBody>
             <NavbarLogo />
             <NavItems items={navItems} />
@@ -208,7 +235,13 @@ const ziksir = () => {
                 <a
                   key={`mobile-link-${idx}`}
                   href={item.link}
-                  onClick={() => setIsMobileMenuOpen(false)}
+                  onClick={(e) => {
+                    if (item.link.startsWith("#")) {
+                      e.preventDefault();
+                      scrollToSection(item.link.slice(1)); // smooth scroll
+                    }
+                    setIsMobileMenuOpen(false);
+                  }}
                   className="relative text-neutral-600 dark:text-neutral-300"
                 >
                   <span className="block">{item.name}</span>
@@ -267,18 +300,19 @@ const ziksir = () => {
           </div>
         </div>
         {/*search bar */}
+        {/* SEARCH BAR BLOCK - REPLACE THIS FULL */}
         <div
           ref={wrapperRef}
-          className="relative md:flex items-center w-screen flex-row justify-center"
+          className="relative md:flex items-center w-full flex-row justify-center px-4"
         >
-          <div className="flex items-center w-[60%] rounded-full border border-gray-300 shadow-sm hover:shadow-md transition bg-white px-2 py-1 justify-center">
+          <div className="flex items-center w-full md:w-[60%] rounded-full border border-gray-300 shadow-sm hover:shadow-md transition bg-white px-2 py-1 justify-center">
             <input
               type="text"
-              placeholder="Search equipments..."
+              placeholder={isSmall ? "Search..." : "Search equipments..."}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               onFocus={() => setShowSearchSuggestions(true)}
-              className="flex-1 px-4 py-2 bg-transparent focus:outline-none text-gray-700"
+              className="min-w-0 flex-1 px-4 py-2 bg-transparent focus:outline-none text-gray-700 placeholder:text-gray-400"
               aria-expanded={showSearchSuggestions}
               aria-controls="search-suggestions"
             />
@@ -293,12 +327,10 @@ const ziksir = () => {
             </button>
           </div>
 
-          {/* Suggestions Dropdown */}
           {showSearchSuggestions && (
             <div
               id="search-suggestions"
-              className="absolute top-full mt-2 bg-white border rounded-xl shadow-xl w-[60%] z-50"
-              // prevent clicks inside dropdown from bubbling up (optional)
+              className="absolute top-full mt-2 bg-white border rounded-xl shadow-xl w-[calc(100%-2rem)] md:w-[60%] z-50 left-1/2 -translate-x-1/2"
               onMouseDown={(e) => e.stopPropagation()}
             >
               {/* Close (X) button */}
@@ -309,9 +341,7 @@ const ziksir = () => {
                 aria-label="Close suggestions"
                 title="Close"
               >
-                {/* Font Awesome X icon (ya simple × text) */}
                 <i className="fas fa-xmark"></i>
-                {/* fallback: <span className="text-lg leading-none">×</span> */}
               </button>
 
               <ul className="divide-y divide-gray-100 pt-10">
@@ -325,10 +355,7 @@ const ziksir = () => {
                         );
                         setShowSearchSuggestions(false);
                       },
-                      // optional: error fallback
-                      () => {
-                        setShowSearchSuggestions(false);
-                      }
+                      () => setShowSearchSuggestions(false)
                     );
                   }}
                 >
@@ -349,7 +376,6 @@ const ziksir = () => {
                   </li>
                 ))}
 
-                {/* Optional: No results state */}
                 {filtered.length === 0 && (
                   <li className="px-4 py-3 text-gray-500">No results</li>
                 )}
