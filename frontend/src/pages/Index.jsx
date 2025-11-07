@@ -252,6 +252,7 @@ const ziksir = () => {
                   onClick={() => setIsMobileMenuOpen(false)}
                   variant="primary"
                   className="w-full"
+                  href="/auth"
                 >
                   Login
                 </NavbarButton>
