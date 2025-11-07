@@ -1,0 +1,16 @@
+[build]
+  base    = "frontend"
+  command = "npm install --no-audit --no-fund && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+  NPM_FLAGS = "--include=optional"
+  # Rollup ke native binary ko skip karke pure JS path use karega
+  ROLLUP_SKIP_NODEJS_NATIVE = "true"
+
+# React Router SPA redirect (optional but good)
+[[redirects]]
+  from = "/*"
+  to   = "/index.html"
+  status = 200
