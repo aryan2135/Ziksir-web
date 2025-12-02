@@ -16,6 +16,7 @@ const ConsultingRequestSchema: Schema<ConsultingRequest> = new Schema(
       enum: ["pending", "in-progress", "completed", "rejected"],
       default: "pending",
     },
+    
   },
   { timestamps: true }
 );

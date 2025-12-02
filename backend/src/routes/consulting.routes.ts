@@ -29,4 +29,5 @@ router.post(
   "/userConsulting",
   consultingController.getUserConsultingRequests.bind(consultingController)
 );
+router.post("/FwdToProfs/:id", consultingController.fwdToProfs.bind(consultingController));
 export default router;

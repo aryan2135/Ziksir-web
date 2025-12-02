@@ -1,29 +1,34 @@
-import { Request, Response, NextFunction } from "express";
+import type { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
+import {env} from "../config/env";
 import { User } from "../models/user.model";
 
-export const protect = async (
-  req: Request,
-  res: Response,
-  next: NextFunction
-) => {
-  const token = req.headers.authorization?.split(" ")[1];
-  if (!token) return res.status(401).json({ message: "No token" });
-
+export const protect = async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET!) as {
-      id: string;
-    };
+    const bearer = req.headers.authorization?.startsWith("Bearer ")
+      ? req.headers.authorization.split(" ")[1]
+      : undefined;
+    const token = (req as any).cookies?.token || bearer;
+    if (!token) return res.status(401).json({ message: "Unauthorized" });
 
-    // Step 1: find user
-    const foundUser = await User.findById(decoded.id).select("-password");
-    if (!foundUser) return res.status(404).json({ message: "User not found" });
+    const decoded = jwt.verify(token, env.JWT_SECRET) as { id: string };
+    if (!decoded?.id) return res.status(401).json({ message: "Unauthorized" });
 
-    // Step 2: assign safely
-    req.user = { id: foundUser._id.toString() }; // Type-safe for Express.User
+    const user = await User.findById(decoded.id).select("_id role");
+    if (!user) return res.status(401).json({ message: "Unauthorized" });
 
-    next();
+    (req as any).user = { id: String(user._id), role: user.role };
+    return next();
   } catch {
-    res.status(401).json({ message: "Invalid token" });
+    return res.status(401).json({ message: "Unauthorized" });
   }
 };
+
+export const authorizeRoles =
+  (...roles: string[]) =>
+  (req: Request, res: Response, next: NextFunction) => {
+    const role = (req as any).user?.role;
+    if (!role) return res.status(401).json({ message: "Unauthorized" });
+    if (!roles.includes(role)) return res.status(403).json({ message: "Forbidden" });
+    return next();
+  };

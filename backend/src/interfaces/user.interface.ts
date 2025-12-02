@@ -6,7 +6,7 @@ export interface User extends Document {
   name: string;
   email: string;
   password: string;
-  role: "admin" | "user";
+  role: "admin" | "user" | "professor";
   phone: string;
   emailId: string;
   organizationAddress: string;
@@ -19,6 +19,8 @@ export interface User extends Document {
   remarks: string;
   organizationCategory: string;
   authProvider: "google" | "local";
+  isApproved?: boolean;
+  specialization?: string; 
 }
 
 export interface UserData {
@@ -27,7 +29,7 @@ export interface UserData {
   name: string;
   email: string;
   password: string;
-  role: "admin" | "user";
+  role: "admin" | "user" | "professor";
   phone: string;
   emailId: string;
   organizationAddress: string;
@@ -40,4 +42,6 @@ export interface UserData {
   remarks: string;
   organizationCategory: string;
   authProvider: "google" | "local";
+  isApproved?: boolean; 
+  specialization?: string;
 }

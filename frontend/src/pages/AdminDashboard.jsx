@@ -1,6 +1,5 @@
-// src/pages/AdminDas.jsx
 import React, { useState, useEffect } from "react";
-import { Outlet, useNavigate, useLocation, NavLink } from "react-router-dom";
+import { Outlet, useNavigate, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import axios from "@/api/axios";
 import { Helmet } from "react-helmet";
@@ -43,7 +42,8 @@ const AdminDas = () => {
     { name: "Booking Requests", icon: "fas fa-calendar-check", path: "/admin/bookings" },
     { name: "Equipment Requests", icon: "fas fa-box", path: "/admin/requests" },
     { name: "User Management", icon: "fas fa-users", path: "/admin/users" },
-    { name: "Consulting & Prototyping", icon: "fas fa-lightbulb", path: "/admin/consult-prototype" },
+    { name: "Prototyping", icon: "fas fa-lightbulb", path: "/admin/prototyping" },
+    { name: "Consulting Requests", icon: "fas fa-comments", path: "/admin/consult-requests" },
     { name: "User Messages", icon: "fas fa-envelope", path: "/admin/messages" },
     { name: "Settings", icon: "fas fa-cog", path: "/admin/settings" },
   ];
@@ -54,6 +54,7 @@ const AdminDas = () => {
         <title>Admin Dashboard | Ziksir</title>
         <meta name="description" content="Admin dashboard for Ziksir platform." />
       </Helmet>
+
       {/* Responsive Navbar */}
       <header className="w-full bg-white shadow sticky top-0 z-50">
         <nav className="container mx-auto px-4 py-5 flex items-center justify-between">
@@ -64,6 +65,7 @@ const AdminDas = () => {
           >
             ziksir
           </button>
+
           {/* Desktop: Logout */}
           <Button
             onClick={handleLogout}
@@ -74,6 +76,7 @@ const AdminDas = () => {
             <i className="fas fa-sign-out-alt mr-2"></i>
             Logout
           </Button>
+
           {/* Mobile: Menu Button */}
           <Button
             onClick={() => setSidebarOpen(!sidebarOpen)}
@@ -85,6 +88,7 @@ const AdminDas = () => {
             <i className={`fas ${sidebarOpen ? "fa-times" : "fa-bars"}`}></i>
           </Button>
         </nav>
+
         {/* Desktop: Menu Items Bar */}
         <div className="w-full bg-gradient-to-r from-primary via-accent to-violet-400 border-t border-gray-200 shadow-sm hidden md:block">
           <div className="container mx-auto px-2 sm:px-4 py-3 flex overflow-x-auto gap-2 md:gap-3 lg:gap-4 scrollbar-thin scrollbar-thumb-gray-200 justify-center">
@@ -93,9 +97,11 @@ const AdminDas = () => {
                 key={item.path}
                 onClick={() => navigate(item.path)}
                 className={`cursor-pointer px-3 sm:px-4 py-2 font-semibold whitespace-nowrap transition shadow-none rounded-full flex items-center gap-2
-                  ${location.pathname === item.path
-                    ? "bg-white text-primary"
-                    : "bg-white/80 text-primary hover:bg-white/90"}
+                  ${
+                    location.pathname === item.path
+                      ? "bg-white text-primary"
+                      : "bg-white/80 text-primary hover:bg-white/90"
+                  }
                 `}
                 style={{
                   fontWeight: 600,
@@ -118,9 +124,19 @@ const AdminDas = () => {
                 <span className="block truncate">{item.name}</span>
               </span>
             ))}
+
+            {/* Added: Quick Create Professor Button */}
+            <Button
+              onClick={() => navigate("/admin/users")}
+              className="ml-3 bg-white text-primary font-semibold hidden md:inline-flex"
+            >
+              <i className="fas fa-user-graduate mr-2"></i>
+              Create Professor
+            </Button>
           </div>
         </div>
       </header>
+
       {/* Mobile Sidebar Menu */}
       {sidebarOpen && (
         <div className="fixed inset-0 bg-black/40 z-50 flex md:hidden">
@@ -134,6 +150,7 @@ const AdminDas = () => {
             >
               ziksir
             </button>
+
             {menuItems.map((item) => (
               <span
                 key={item.path}
@@ -142,9 +159,11 @@ const AdminDas = () => {
                   navigate(item.path);
                 }}
                 className={`cursor-pointer px-4 py-2 font-semibold rounded-full text-left transition flex items-center gap-2
-                  ${location.pathname === item.path
-                    ? "bg-primary text-white"
-                    : "bg-primary/10 text-primary hover:bg-primary/20"}
+                  ${
+                    location.pathname === item.path
+                      ? "bg-primary text-white"
+                      : "bg-primary/10 text-primary hover:bg-primary/20"
+                  }
                 `}
                 style={{
                   fontWeight: 600,
@@ -164,6 +183,19 @@ const AdminDas = () => {
                 <span className="block truncate">{item.name}</span>
               </span>
             ))}
+
+            {/* Added in Mobile Menu */}
+            <Button
+              onClick={() => {
+                setSidebarOpen(false);
+                navigate("/admin/users");
+              }}
+              className="bg-primary text-white font-semibold"
+            >
+              <i className="fas fa-user-graduate mr-2"></i>
+              Create Professor
+            </Button>
+
             <Button
               onClick={handleLogout}
               variant="outline"
@@ -177,6 +209,7 @@ const AdminDas = () => {
           <div className="flex-1" onClick={() => setSidebarOpen(false)} />
         </div>
       )}
+
       {/* Main Content */}
       <div className="min-h-screen bg-gray-50">
         {message.text && message.type === "success" && (

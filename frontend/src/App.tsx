@@ -3,7 +3,6 @@ import { Toaster as Sonner } from "@/components/ui/sonner.js";
 import { TooltipProvider } from "@/components/ui/tooltip.js";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-
 import Index from "./pages/Index.jsx";
 import Auth from "./pages/Auth.jsx";
 import AdminDashboard from "./pages/AdminDashboard.jsx";
@@ -29,7 +28,9 @@ import SearchPage from "./pages/search.jsx";
 import ConsultPage from "./pages/user/Consultancy.jsx";
 import PrototypingPage from "./pages/user/Prototyping.jsx";
 import IndustryInfo from "./pages/industries.jsx";
-import ConsultPrototypePage from "./pages/ConsultPrototype.jsx";
+import PrototypePage from "./pages/Prototype.jsx";
+import ConsultReq from "./pages/ConsultingReq.jsx";
+import ProfPage from "./pages/Profs.jsx";
 
 const queryClient = new QueryClient();
 
@@ -51,7 +52,7 @@ const App = () => (
             element={<ResetPassword />}
           />
 
-          {/* ✅ Protected User Routes */}
+          {/* Protected User Routes */}
           <Route
             path="/user"
             element={
@@ -69,7 +70,7 @@ const App = () => (
             <Route path="profile" element={<UserProfile />} />
           </Route>
 
-          {/* ✅ Protected Admin Routes */}
+          {/*  Protected Admin Routes */}
           <Route
             path="/admin"
             element={
@@ -82,16 +83,26 @@ const App = () => (
             <Route path="equipment" element={<EquipmentPage />} />
             <Route path="bookings" element={<BookingsPage />} />
             <Route path="users" element={<UsersPage />} />
-            <Route
-              path="consult-prototype"
-              element={<ConsultPrototypePage />}
-            />
+            <Route path="prototyping" element={<PrototypePage />} />
+            <Route path="consult-requests" element={<ConsultReq />} />
+            <Route path="prototypes" element={<PrototypePage />} />
+            <Route path="consulting-requests" element={<ConsultReq />} />
+
             <Route path="requests" element={<EquipmentRequestPage />} />
             <Route path="messages" element={<MessagesPage />} />
             <Route path="settings" element={<SettingsPage />} />
           </Route>
+          <Route
+  path="/professor"
+  element={
+    <ProtectedRoute>
+      <ProfPage />
+    </ProtectedRoute>
+  }
+/>
 
-          {/* 404 Page */}
+
+          /* 404 Page
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

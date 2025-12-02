@@ -7,17 +7,62 @@ import { env } from "../config/env";
 import { GenertateRandomString, generateOtp4 } from "../utils/generateCodes";
 import { sendResetLinkEmail } from "../utils/emails/sendResetlinkEmail";
 import { sendOtpEmail } from "../utils/emails/sendOTPemail";
-
-// ⬇️ cookie helpers (tumhari cookie config file se)
 import { setAuthCookie, clearAuthCookie } from "../config/cookie";
 
 class AuthController {
+  // Updated signup — prevents self-assigning "professor" or "admin" roles
   async signup(req: Request, res: Response): Promise<void> {
     try {
-      const user = await authService.signup(req.body);
+      const { role, ...rest } = req.body;
+
+      // 🚫 Restrict users from self-assigning elevated roles
+      let safeRole = "user";
+      if (role === "admin" || role === "professor") {
+        safeRole = "user";
+      }
+
+      const user = await authService.signup({ ...rest, role: safeRole });
       res.status(201).json({ message: "User registered successfully", user });
     } catch (error: any) {
       res.status(400).json({ error: error.message });
+    }
+  }
+
+  async createProfessor(req: Request, res: Response): Promise<void> {
+    try {
+      const { name, email, password, specialization } = req.body;
+
+      const professor = await authService.createProfessor({
+        name,
+        email,
+        password,
+        specialization,
+        role: "professor",
+      });
+
+      res.status(201).json({
+        message: "Professor created successfully",
+        professor,
+      });
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  }
+  async makeProfessor(req: Request, res: Response) {
+    try {
+      const { id } = req.params;
+      const updatedUser = await authService.makeProfessor(id);
+
+      if (!updatedUser) {
+        return res.status(404).json({ message: "User not found" });
+      }
+
+      res.status(200).json({
+        message: "User promoted to professor successfully",
+        user: updatedUser,
+      });
+    } catch (error: any) {
+      res.status(500).json({ message: "Failed to promote user", error: error.message });
     }
   }
 
@@ -25,11 +70,7 @@ class AuthController {
     try {
       const { email, password } = req.body;
       const { token, user } = await authService.login(email, password);
-
-      // 🔄 replaced with helper
       setAuthCookie(res, token);
-
-      // NOTE: tumne bola baki changes nahi chahiye — isliye token JSON me waisa hi bhej raha hun
       res.status(200).json({ message: "Login successful", token, user });
     } catch (error: any) {
       res.status(400).json({ error: error.message });
@@ -129,14 +170,11 @@ class AuthController {
         if (err || !user) {
           return res.status(401).json({
             error:
-              "Authentication failed ,  user did not sign uped via google please try login with user googel password instead ",
+              "Authentication failed ,  user did not sign up via google please try login with user google password instead ",
           });
         }
-        const token = generateToken(user.id);
-
-        // 🔄 replaced with helper
+        const token = generateToken(user.id, user.role);
         setAuthCookie(res, token);
-
         res.redirect(`${env.CLIENT_URL}/user`);
       }
     )(req, res);
@@ -147,7 +185,6 @@ class AuthController {
 
     const user = await authService.getUserById(req.user.id);
     if (!user) {
-      // stale cookie/session — clean & reject
       clearAuthCookie(res);
       return res.status(401).json({ error: "Session expired" });
     }
@@ -155,9 +192,7 @@ class AuthController {
   };
 
   logout = (req: Request, res: Response) => {
-    // 🔄 replaced with helper
     clearAuthCookie(res);
-
     return res.status(200).json({ message: "logout successfully" });
   };
 
@@ -172,7 +207,7 @@ class AuthController {
     if (!user)
       return res.status(200).json({
         isUserExists: false,
-        message: "if this email exists , a password reset link has been sent  ",
+        message: "if this email exists , a password reset link has been sent",
       });
 
     const token = GenertateRandomString();

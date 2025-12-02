@@ -112,6 +112,7 @@ const Auth = () => {
     try {
       setLoading(true);
 
+      // ✅ LOGIN LOGIC
       if (isLogin) {
         const res = await axios.post(
           import.meta.env.VITE_API_URI + "/api/user/login",
@@ -126,8 +127,20 @@ const Auth = () => {
         localStorage.setItem("currentUser", JSON.stringify(user));
         localStorage.setItem("userType", user.role);
 
-        navigate(user.role === "admin" ? "/admin/overview" : "/user");
+        // ✅ Role-based redirect
+        switch (user.role) {
+          case "admin":
+            navigate("/admin/overview");
+            break;
+          case "professor":
+            navigate("/professor");
+            break;
+          default:
+            navigate("/user");
+        }
+
       } else {
+        // ✅ SIGNUP LOGIC
         const otpVerified = await verifyOtp();
         if (!otpVerified) return;
 
@@ -138,9 +151,8 @@ const Auth = () => {
           role: formData.role || "user",
         });
 
-        // ✅ Set isAuthenticated true after signup
+        // ✅ After signup, ask them to login
         localStorage.setItem("isAuthenticated", "true");
-
         setIsLogin(true);
         setFormData({
           name: "",
@@ -174,7 +186,7 @@ const Auth = () => {
 
   return (
     <div className="min-h-screen bg-background font-poppins flex items-center justify-center px-4 relative">
-      {/* Global Loading Overlay */}
+      {/* Loading Overlay */}
       {loading && (
         <div className="fixed inset-0 z-[60] bg-black/40 backdrop-blur-sm flex items-center justify-center">
           <div className="bg-white rounded-2xl shadow-xl p-6 flex flex-col items-center gap-3">

@@ -20,6 +20,14 @@ class ConsultingService {
   async getUserConsultingRequests(email: string) {
     return await ConsultingRequest.find({ email }).sort({ createdAt: -1 });
   }
+  async getConsultingRequestById(id: string) {
+    try {
+      const request = await ConsultingRequest.findById(id);
+      return request;
+    } catch (error: any) {
+      throw new Error(`Error fetching consulting request by ID: ${error.message}`);
+    }
+  }
 }
 
 export const consultingService = new ConsultingService();

@@ -5,8 +5,8 @@ import { NextFunction, Request, Response } from "express";
 const isProd = env.NODE_ENV === "production";
 const name = isProd ? "__Host-session" : "authToken";
 
-export const generateToken = (id: string) => {
-  return jwt.sign({ id }, env.JWT_SECRET!, { expiresIn: "7d" });
+export const generateToken = (id: string, role: string) => {
+  return jwt.sign({ id, role }, env.JWT_SECRET!, { expiresIn: "7d" });
 };
 
 export const verifyToken = (

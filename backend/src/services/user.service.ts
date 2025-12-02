@@ -1,14 +1,24 @@
 import { User as UserInterface, UserData } from "../interfaces/user.interface";
-
 import { User } from "../models/user.model";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 
 class AuthService {
-  async signup(userData: UserData): Promise<UserInterface> {
+  // Normal User Signup (no professor/admin self-assign)
+  async signup(userData: Partial<UserData>): Promise<UserInterface> {
     const existingUser = await User.findOne({ email: userData.email });
     if (existingUser) {
       throw new Error("User with this email already exists.");
+    }
+
+    // Ensure no direct professor/admin signup
+    const safeRole =
+      userData.role === "admin" || userData.role === "professor"
+        ? "user"
+        : userData.role || "user";
+
+    if (!userData.password) {
+      throw new Error("Password is required.");
     }
 
     const hashedPassword = await bcrypt.hash(userData.password, 10);
@@ -17,29 +27,64 @@ class AuthService {
       name: userData.name,
       email: userData.email,
       password: hashedPassword,
-      role: userData.role || "user", // Default role is 'user'
+      role: safeRole,
+      phone: userData.phone || "",
+      organizationCategory: userData.organizationCategory || "",
+      organizationAddress: userData.organizationAddress || "",
+      specialization: userData.specialization || "",
+      isApproved: userData.isApproved ?? false,
     });
 
     return await newUser.save();
   }
 
+  // Admin creates professor
+  async createProfessor(userData: Partial<UserData>): Promise<UserInterface> {
+    const existingUser = await User.findOne({ email: userData.email });
+    if (existingUser) {
+      throw new Error("User with this email already exists.");
+    }
+
+    if (!userData.password) {
+      throw new Error("Password is required.");
+    }
+
+    const hashedPassword = await bcrypt.hash(userData.password, 10);
+
+    const newProfessor = new User({
+      name: userData.name,
+      email: userData.email,
+      password: hashedPassword,
+      role: "professor", 
+      specialization: userData.specialization || "",
+      isApproved: true,
+    });
+
+    return await newProfessor.save();
+  }
+
+  async makeProfessor(userId: string): Promise<UserInterface | null> {
+  return await User.findByIdAndUpdate(
+    userId,
+    { role: "professor" },
+    { new: true }
+  ).select("-password");
+}
+
+  //  Login user
   async login(
     email: string,
     password: string
-  ): Promise<{ token: string; user: UserData }> {
+  ): Promise<{ token: string; user: UserInterface }> {
     const user = await User.findOne({ email });
-    if (!user) {
-      throw new Error("Invalid email or password.");
-    }
+    if (!user) throw new Error("Invalid email or password.");
 
     const isPasswordValid = await bcrypt.compare(password, user.password);
-    if (!isPasswordValid) {
-      throw new Error("Invalid email or password.");
-    }
+    if (!isPasswordValid) throw new Error("Invalid email or password.");
 
     const token = jwt.sign(
-      { id: user._id },
-      process.env.JWT_SECRET || "your_jwt_secret", // Use a secure secret in production
+      { id: user._id , role: user.role },
+      process.env.JWT_SECRET || "your_jwt_secret",
       { expiresIn: "7d" }
     );
 
@@ -49,6 +94,7 @@ class AuthService {
   async getTotalUserCount(): Promise<number> {
     return await User.countDocuments();
   }
+
   async getAllUsers(): Promise<UserInterface[]> {
     return await User.find().select("-password");
   }
@@ -85,9 +131,10 @@ class AuthService {
   }
 
   async isEmailExists(email: string): Promise<UserInterface | null> {
-    return await User.findOne({ email: email });
+    return await User.findOne({ email });
   }
 
+  // 🌐 Google OAuth Login
   async loginViaGoogle(profile: {
     id: string;
     displayName: string;
@@ -96,14 +143,14 @@ class AuthService {
   }) {
     const existingUser = await User.findOne({ clientId: profile.id });
 
-    if (existingUser) {
-      return existingUser;
-    }
+    if (existingUser) return existingUser;
+
     const newUser = await User.create({
       name: profile.displayName,
       email: profile.emails?.[0]?.value || "",
       clientId: profile.id,
       authProvider: "google",
+      role: "user",
     });
 
     return newUser;
