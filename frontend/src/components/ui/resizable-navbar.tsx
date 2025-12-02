@@ -1,6 +1,6 @@
 "use client";
 import { cn } from "@/lib/utils";
-import { IconMenu2, IconX } from "@tabler/icons-react";
+import { Menu as IconMenu2, X as IconX } from "lucide-react";
 import {
   motion,
   AnimatePresence,
@@ -222,12 +222,19 @@ export const MobileNavToggle = ({
   isOpen: boolean;
   onClick: () => void;
 }) => {
-  return isOpen ? (
-    <IconX className="text-black dark:text-white" onClick={onClick} />
-  ) : (
-    <IconMenu2 className="text-black dark:text-white" onClick={onClick} />
+  return (
+    <button
+      onClick={onClick}
+      aria-label={isOpen ? "Close menu" : "Open menu"}
+      className="p-2 inline-flex items-center justify-center rounded-md focus:outline-none"
+      type="button"
+    >
+      {isOpen ? <IconX size={20} /> : <IconMenu2 size={20} />}
+    </button>
   );
 };
+
+
 
 export const NavbarLogo = () => {
   return (

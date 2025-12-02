@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@tabler/icons-react": "^3.35.0",
+    "gsap": "^3.13.0"
+  }
+}
