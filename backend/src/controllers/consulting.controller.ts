@@ -1,22 +1,45 @@
 import { Request, Response } from "express";
 import { consultingService } from "../services/consulting.service";
 import { notifyRequestSubmitted } from "../utils/emails/notifyEmailrequests";
+import { professorConsultingService } from "../services/Profs.service";
 
-class ConsultingController {
-  // Create consulting request without sending email
-  // async createConsultingRequest(req: Request, res: Response): Promise<void> {
-  //   try {
-  //     const consultingRequest = await consultingService.createConsultingRequest(req.body);
-  //     res.status(201).json({
-  //       message: "Consulting request created successfully",
-  //       data: consultingRequest,
-  //     });
-  //   } catch (error: any) {
-  //     res.status(400).json({ error: error.message });
-  //   }
-  // }
+class ConsultingController { 
 
-  // Delete consulting request
+   // Forward consulting request (sanitized) to professor panel
+  async fwdToProfs(req: Request, res: Response): Promise<void> {
+    try {
+      const { id } = req.params;
+
+      // Find the original consulting request
+      const consultingReq = await consultingService.getConsultingRequestById(id);
+      if (!consultingReq) {
+        res.status(404).json({ message: "Consulting request not found" });
+        return;
+      }
+
+      // Prepare sanitized data for professors (hide org info)
+      const publicData = {
+        problemStatement: consultingReq.description || "No description provided",
+        // skillsRequired: consultingReq.skillsRequired || [],
+        requirementType: consultingReq.category || "Unspecified",
+        // domain: consultingReq.domain || "No domain provided",
+        originalId: consultingReq._id,
+        status: "pending",
+      };
+
+      // Store the sanitized version in professorConsulting collection
+      const forwarded = await professorConsultingService.createProfessorConsulting(publicData);
+
+      res.status(200).json({
+        message: "Consulting request forwarded to professors successfully",
+        data: forwarded,
+      });
+    } catch (error: any) {
+      console.error("Error forwarding request to professors:", error);
+      res.status(500).json({ error: "Internal server error" });
+    }
+  }
+
   async deleteConsultingRequest(req: Request, res: Response): Promise<void> {
     try {
       const deletedRequest = await consultingService.deleteConsultingRequest(req.params.id);
