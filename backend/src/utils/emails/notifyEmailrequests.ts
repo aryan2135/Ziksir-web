@@ -20,7 +20,6 @@ type NotifyArgs = {
 // Remove identity fields from payload before using/logging
 function sanitizePayload(payload?: Record<string, any>) {
   if (!payload) return {};
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { userName, name, email, ...rest } = payload;
   return rest;
 }
