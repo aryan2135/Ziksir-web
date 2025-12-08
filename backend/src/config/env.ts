@@ -3,7 +3,7 @@ dotenv.config();
 
 function getEnvVariable(key: string): string {
   const value = process.env[key];
-  if (key == "IS_CROSS_SITE" && !value) return "";
+  if (key == "IS_CROSS_SITE" && !value) return "true"; // Default to true for cross-site support
   if (!value) {
     throw new Error(`Missing env variable: ${key}`);
   }

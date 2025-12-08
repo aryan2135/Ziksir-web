@@ -7,6 +7,11 @@ export const mailTransporter = nodemailer.createTransport({
     user: env.SMTP_USER,
     pass: env.SMTP_PASS,
   },
+  tls: {
+    rejectUnauthorized: false, // For development only
+  },
+  secure: true, // Use TLS
+  port: 465, // Gmail SMTP port
 });
 mailTransporter.verify((error, success) => {
   if (error) {

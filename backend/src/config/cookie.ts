@@ -8,8 +8,8 @@ const isCrossSite = String(env.IS_CROSS_SITE).toLowerCase() === "true";
 const baseCookie: CookieOptions = {
   httpOnly: true,
   path: "/",
-  secure: isProd,
-  sameSite: (isCrossSite ? "none" : "lax") as CookieOptions["sameSite"],
+  secure: isProd, // Only secure in production (requires HTTPS)
+  sameSite: (isCrossSite || isProd ? "none" : "lax") as CookieOptions["sameSite"], // "none" for cross-site in production
 };
 
 export function setAuthCookie(res: Response, token: string) {
