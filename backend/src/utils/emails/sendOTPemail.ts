@@ -3,5 +3,9 @@ import { otpTemplate } from "./templates/otpTemplate";
 
 export const sendOtpEmail = async (to: string, otp: string) => {
   const html = otpTemplate(otp);
-  return sendEmail(to, "Your OTP Code - ziksir", html);
+
+  return sendEmail({
+    to,
+    subject: "Your OTP Code - ziksir",
+    htmlContent: html,});
 };

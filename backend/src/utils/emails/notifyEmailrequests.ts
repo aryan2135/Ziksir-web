@@ -6,10 +6,12 @@ type Audience = "user" | "admin";
 
 type NotifyArgs = {
   type: RequestType;
-  user?: {
-    name?: string | null;
-    email?: string | null;
-  } | null;
+  user?:
+    | {
+        name?: string | null;
+        email?: string | null;
+      }
+    | null;
   payload?: Record<string, any>;
   id?: string;
   adminEmail?: string;
@@ -23,29 +25,25 @@ function sanitizePayload(payload?: Record<string, any>) {
   return rest;
 }
 
-const buildTemplate = (
-  audience: "user" | "admin",
-  args: NotifyArgs
-): string => {
+const buildTemplate = (audience: Audience, args: NotifyArgs): string => {
   const { type, user, payload = {}, id } = args;
   const safePayload = sanitizePayload(payload);
   const cap = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : "");
   const message =
     audience === "user"
-      ? `Thanks${user?.name ? `, ${user.name}` : ""}, your ${cap(type)} request was received.`
+      ? `Thanks${user?.name ? `, ${user.name}` : ""}, your ${cap(
+          type
+        )} request was received.`
       : `New ${cap(type)} request submitted.`;
+
   try {
-    return notificationTemplate(
-      audience,
-      message,
-      {
-        type,
-        name: user?.name,
-        email: user?.email,
-        id,
-        ...safePayload,
-      } as any
-    );
+    return notificationTemplate(audience, message, {
+      type,
+      name: user?.name,
+      email: user?.email,
+      id,
+      ...safePayload,
+    } as any);
   } catch {
     return `<div style="font-family:Arial,sans-serif;padding:16px">
       <h3 style="margin:0 0 8px">${message}</h3>
@@ -63,9 +61,12 @@ export async function notifyRequestSubmitted({
 }: NotifyArgs) {
   const safePayload = sanitizePayload(payload);
 
-  console.log("Sending email notification with payload:", {
+  console.log("📨 [notifyRequestSubmitted] Sending email notification with payload:", {
     type,
-    user,
+    user: {
+      name: user?.name,
+      email: user?.email,
+    },
     payload: safePayload, // userName removed
     id,
   });
@@ -78,8 +79,29 @@ export async function notifyRequestSubmitted({
   const cap = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : "");
 
   const tasks: Promise<any>[] = [];
-  if (userEmail) tasks.push(sendEmail(userEmail, `Ziksir ${cap(type)} request received`, userHtml).catch(console.error));
-  if (adminTo) tasks.push(sendEmail(adminTo, `New ${cap(type)} request`, adminHtml).catch(console.error));
+
+  if (userEmail) {
+    tasks.push(
+      sendEmail({
+        to: userEmail,
+        subject: `Ziksir ${cap(type)} request received`,
+        htmlContent: userHtml,
+        // textContent: `Your ${cap(type)} request has been received by Ziksir.`, // optional
+      }).catch(console.error)
+    );
+  }
+
+  if (adminTo) {
+    tasks.push(
+      sendEmail({
+        to: adminTo,
+        subject: `New ${cap(type)} request`,
+        htmlContent: adminHtml,
+        // textContent: `A new ${cap(type)} request has been submitted.`, // optional
+      }).catch(console.error)
+    );
+  }
+
   await Promise.allSettled(tasks);
 }
 
