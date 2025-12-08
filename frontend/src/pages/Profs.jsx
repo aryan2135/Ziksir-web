@@ -52,6 +52,21 @@ export default function Profs() {
     })();
   }, []);
 
+  const handleLogout = async () => {
+    localStorage.removeItem("isAuthenticated");
+    localStorage.removeItem("userType");
+    try {
+      await axios.post(
+        import.meta.env.VITE_API_URI + "/api/user/logout",
+        {},
+        { withCredentials: true }
+      );
+      window.location.href = "/";
+    } catch (error) {
+      console.log(error);
+      alert("Error while logging out.");
+    }
+  };
   const filtered = useMemo(() => {
     const v = q.trim().toLowerCase();
     if (!v) return raw;
@@ -70,6 +85,12 @@ export default function Profs() {
       <div className="sticky top-0 bg-gradient-to-b from-slate-50/90 to-transparent backdrop-blur-md pb-4 z-10">
         <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
           Professor Dashboard
+          <span><button
+            onClick={handleLogout}
+            className="ml-4 px-3 py-1 rounded bg-red-500 text-white text-sm hover:bg-red-600 transition"
+          >
+            Logout
+          </button> </span>
         </h1>
 
         <div className="relative max-w-xl">
