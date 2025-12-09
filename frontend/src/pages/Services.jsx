@@ -1,7 +1,728 @@
-import React from "react";
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { Helmet } from "react-helmet";
+import {
+  Navbar,
+  NavBody,
+  MobileNav,
+  MobileNavHeader,
+  MobileNavToggle,
+  MobileNavMenu,
+  NavbarButton,
+  NavbarLogo,
+} from "@/components/ui/resizable-navbar";
 
-const Services = () => {
-  return <div>Services</div>;
+// Make logo bigger
+const Logo = ({ onClick }) => (
+  <button
+    onClick={onClick}
+    className="text-2xl sm:text-3xl font-bold text-primary font-open-sans" // was text-xl/sm:text-2xl
+  >
+    ziksir
+  </button>
+);
+
+// Desktop nav items – bump gap & font size a bit
+const ServiceNavItems = ({ services, openDropdown, setOpenDropdown }) => {
+  return (
+    <nav className="hidden lg:flex flex-1 items-center justify-center gap-4 text-sm font-medium">
+      {Object.entries(services).map(([key, service]) => (
+        <div
+          key={key}
+          className="relative group"
+          onMouseEnter={() => setOpenDropdown(key)}
+          onMouseLeave={() => setOpenDropdown(null)}
+        >
+          <button className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-neutral-700 dark:text-neutral-200 hover:bg-accent/10 hover:text-primary transition">
+            <span>{service.title}</span>
+            <svg
+              className="w-4 h-4 transition-transform group-hover:rotate-180"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                d="M19 9l-7 7-7-7"
+              />
+            </svg>
+          </button>
+
+          {/* Desktop dropdown */}
+          <div
+            className={`absolute top-full left-0 pt-2 transition-all duration-200 ${
+              openDropdown === key
+                ? "opacity-100 visible"
+                : "opacity-0 invisible pointer-events-none"
+            }`}
+          >
+            <div className="min-w-[240px] bg-background border border-border rounded-xl shadow-xl py-2">
+              {service.items.map((item, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  className="w-full text-left px-4 py-2 text-xs sm:text-sm text-foreground hover:bg-accent/10 hover:text-accent transition"
+                >
+                  {item}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      ))}
+    </nav>
+  );
 };
 
-export default Services;
+const Hero = () => {
+  const [isLoaded, setIsLoaded] = React.useState(false);
+
+  React.useEffect(() => {
+    setIsLoaded(true);
+  }, []);
+
+  const scrollToServices = () => {
+    const el = document.getElementById("services-section");
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  return (
+    <section className="relative min-h-screen pt-24 sm:pt-28 lg:pt-32 pb-12 sm:pb-16 lg:pb-20 overflow-hidden bg-gradient-to-br from-blue-50 via-white to-violet-100">
+      {/* Background shapes (unchanged) */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div
+          className="absolute top-10 left-0 w-60 h-60 sm:w-72 sm:h-72 bg-gradient-to-br from-blue-200/30 to-purple-200/30 rounded-full mix-blend-multiply filter blur-3xl"
+          style={{ animation: "float 6s ease-in-out infinite" }}
+        />
+        <div
+          className="absolute -bottom-8 right-0 w-64 h-64 sm:w-80 sm:h-80 bg-gradient-to-br from-purple-200/30 to-blue-200/30 rounded-full mix-blend-multiply filter blur-3xl"
+          style={{ animation: "float 8s ease-in-out infinite 2s" }}
+        />
+        <div
+          className="absolute top-1/2 left-1/3 w-52 h-52 sm:w-60 sm:h-60 bg-gradient-to-br from-violet-200/20 to-blue-200/20 rounded-full mix-blend-multiply filter blur-3xl"
+          style={{ animation: "float 7s ease-in-out infinite 4s" }}
+        />
+
+        <style>{`
+          @keyframes float {
+            0%, 100 { transform: translateY(0px); }
+            50% { transform: translateY(30px); }
+          }
+          @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-32px); }
+            to { opacity: 1; transform: translateX(0); }
+          }
+          @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(32px); }
+            to { opacity: 1; transform: translateX(0); }
+          }
+          @keyframes softPulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 0.8; }
+          }
+          @keyframes rotateClockwise {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+          }
+          @keyframes rotateCounterClockwise {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+          }
+          @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px) rotate(45deg); }
+            50% { transform: translateY(20px) rotate(45deg); }
+          }
+          @keyframes gentleFloat2 {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(20px); }
+          }
+          @keyframes gentleFloat3 {
+            0%, 100% { transform: translateY(0px) rotate(12deg); }
+            50% { transform: translateY(12px) rotate(12deg); }
+          }
+          @keyframes liquidFall {
+            0% { transform: translateY(-80px); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(20px); opacity: 0; }
+          }
+          @keyframes liquidFill {
+            0%, 40% { height: 0%; }
+            100% { height: 50%; }
+          }
+          @keyframes testTubeGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(34, 197, 94, 0.3), inset 0 0 20px rgba(34, 197, 94, 0.1); }
+            50% { box-shadow: 0 0 30px rgba(34, 197, 94, 0.5), inset 0 0 30px rgba(34, 197, 94, 0.2); }
+          }
+          @keyframes liquidGlimmer {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 1; }
+          }
+          @keyframes bubbleRise {
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-20px) translateX(5px); opacity: 0; }
+          }
+        `}</style>
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+          {/* Left content */}
+          <div
+            className="space-y-6 sm:space-y-8"
+            style={{
+              animation: isLoaded ? "slideInLeft 0.8s ease-out" : "none",
+            }}
+          >
+            <div className="inline-block">
+              <span className="inline-block px-4 py-2 bg-gradient-to-r from-blue-100 to-purple-100 rounded-full text-xs sm:text-sm font-semibold text-primary">
+                ✨ Next-Generation R&D Infrastructure
+              </span>
+            </div>
+
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight text-foreground">
+              Innovative R&D Services for{" "}
+              <span className="bg-gradient-to-r from-primary via-purple-600 to-accent bg-clip-text text-transparent">
+                Future-Ready Solutions
+              </span>
+            </h1>
+
+            <p className="text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed font-open-sans max-w-xl">
+              We deliver cutting-edge testing, consulting, and software
+              development services built on research-driven methodologies and
+              emerging technologies.
+            </p>
+
+            <div className="flex flex-col sm:flex-row gap-3 pt-2">
+              <button
+                onClick={scrollToServices}
+                className="inline-flex items-center justify-center px-6 sm:px-8 py-2.5 sm:py-3.5 bg-primary text-white text-sm sm:text-base font-semibold rounded-lg hover:bg-primary/90 transition"
+              >
+                Explore Services
+              </button>
+            </div>
+
+            <div className="grid grid-cols-3 gap-4 pt-6 border-t border-border">
+              <div>
+                <p className="text-lg sm:text-xl md:text-2xl font-bold text-primary">
+                  19
+                </p>
+                <p className="text-[11px] sm:text-xs md:text-sm text-muted-foreground">
+                  Service Categories
+                </p>
+              </div>
+              <div>
+                <p className="text-lg sm:text-xl md:text-2xl font-bold text-primary">
+                  100+
+                </p>
+                <p className="text-[11px] sm:text-xs md:text-sm text-muted-foreground">
+                  Trusted Clients
+                </p>
+              </div>
+              <div>
+                <p className="text-lg sm:text-xl md:text-2xl font-bold text-primary">
+                  24/7
+                </p>
+                <p className="text-[11px] sm:text-xs md:text-sm text-muted-foreground">
+                  Expert Support
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Right illustration (same, responsive heights) */}
+          <div
+            className="relative h-72 sm:h-[380px] lg:h-[480px]"
+            style={{
+              animation: isLoaded
+                ? "slideInRight 0.8s ease-out 0.2s both"
+                : "none",
+            }}
+          >
+            <div className="absolute inset-0 bg-gradient-to-br from-blue-400/20 via-purple-400/20 to-violet-400/20 rounded-3xl backdrop-blur-sm border border-white/20" />
+            <div className="relative w-full h-full flex items-center justify-center overflow-hidden rounded-3xl">
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div
+                  className="absolute w-24 h-24 sm:w-32 sm:h-32 bg-gradient-to-br from-blue-500/40 to-purple-500/40 rounded-full blur-2xl"
+                  style={{ animation: "softPulse 3s ease-in-out infinite" }}
+                />
+                <div
+                  className="absolute w-36 h-36 sm:w-48 sm:h-48 border-2 border-blue-400/30 rounded-full"
+                  style={{
+                    animation: "rotateClockwise 20s linear infinite",
+                  }}
+                />
+                <div
+                  className="absolute w-48 h-48 sm:w-64 sm:h-64 border-2 border-purple-400/20 rounded-full"
+                  style={{
+                    animation: "rotateCounterClockwise 30s linear infinite",
+                  }}
+                />
+
+                <div
+                  className="absolute top-10 right-8 w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-br from-accent to-blue-500 rounded-2xl opacity-80"
+                  style={{ animation: "gentleFloat 4s ease-in-out infinite" }}
+                />
+                <div
+                  className="absolute bottom-14 left-8 w-9 h-9 sm:w-12 sm:h-12 bg-gradient-to-br from-purple-500 to-accent rounded-full"
+                  style={{
+                    animation: "gentleFloat2 5s ease-in-out infinite 0.5s",
+                  }}
+                />
+                <div
+                  className="absolute top-1/3 -right-6 w-14 h-14 sm:w-20 sm:h-20 bg-gradient-to-br from-blue-400 to-purple-400 rounded-lg opacity-60"
+                  style={{ animation: "gentleFloat3 6s ease-in-out infinite" }}
+                />
+
+                {/* Test tube */}
+                <div className="relative z-10 flex items-center justify-center">
+                  <div
+                    className="relative"
+                    style={{ width: "80px", height: "140px" }}
+                  >
+                    <div className="absolute -top-12 left-1/2 -translate-x-1/2 w-full">
+                      <div
+                        className="absolute left-1/2 -translate-x-1/2 w-2.5 h-2.5 sm:w-3 sm:h-3 bg-gradient-to-b from-green-300 to-green-500 rounded-full shadow-lg"
+                        style={{
+                          animation: "liquidFall 3s ease-in infinite",
+                          filter:
+                            "drop-shadow(0 0 8px rgba(34, 197, 94, 0.6))",
+                        }}
+                      />
+                      <div
+                        className="absolute left-1/4 w-2 h-2 bg-gradient-to-b from-green-300 to-green-500 rounded-full shadow-lg"
+                        style={{
+                          animation: "liquidFall 3s ease-in infinite 0.4s",
+                        }}
+                      />
+                      <div
+                        className="absolute right-1/4 w-2 h-2 bg-gradient-to-b from-green-300 to-green-500 rounded-full shadow-lg"
+                        style={{
+                          animation: "liquidFall 3s ease-in infinite 0.8s",
+                        }}
+                      />
+                    </div>
+
+                    <div
+                      className="absolute inset-0 rounded-b-full border-4 border-green-500 bg-gradient-to-br from-white/10 to-white/5 overflow-hidden backdrop-blur-sm"
+                      style={{
+                        borderTopLeftRadius: "12px",
+                        borderTopRightRadius: "12px",
+                        animation: "testTubeGlow 3s ease-in-out infinite",
+                      }}
+                    >
+                      <div
+                        className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-green-500 via-green-400 to-transparent"
+                        style={{
+                          animation: "liquidFill 8s ease-in-out infinite",
+                          filter:
+                            "drop-shadow(0 4px 8px rgba(34, 197, 94, 0.3))",
+                        }}
+                      />
+                      <div
+                        className="absolute left-0 right-0 h-1 bg-gradient-to-r from-transparent via-green-200 to-transparent"
+                        style={{
+                          animation:
+                            "liquidFill 8s ease-in-out infinite, liquidGlimmer 2s ease-in-out infinite",
+                          opacity: 0.6,
+                        }}
+                      />
+                      <div
+                        className="absolute bottom-3 left-1/4 w-1 h-1 bg-green-300 rounded-full"
+                        style={{
+                          animation: "bubbleRise 2.5s ease-in infinite",
+                        }}
+                      />
+                      <div
+                        className="absolute bottom-4 left-1/3 w-0.5 h-0.5 bg-green-200 rounded-full"
+                        style={{
+                          animation: "bubbleRise 3s ease-in infinite 0.5s",
+                        }}
+                      />
+                      <div
+                        className="absolute bottom-2 right-1/4 w-1 h-1 bg-green-300 rounded-full"
+                        style={{
+                          animation: "bubbleRise 2.8s ease-in infinite 1s",
+                        }}
+                      />
+                      <div
+                        className="absolute bottom-5 right-1/3 w-0.5 h-0.5 bg-green-200 rounded-full"
+                        style={{
+                          animation: "bubbleRise 3.2s ease-in infinite 1.5s",
+                        }}
+                      />
+                    </div>
+
+                    <div
+                      className="absolute -top-3 left-1/2 -translate-x-1/2 w-14 h-4 bg-gradient-to-b from-yellow-700 to-yellow-800 rounded-lg border border-yellow-900 shadow-lg"
+                      style={{
+                        filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.2))",
+                      }}
+                    >
+                      <div
+                        className="absolute inset-0 rounded-lg"
+                        style={{
+                          backgroundImage:
+                            "radial-gradient(circle, rgba(139,69,19,0.2) 1px, transparent 1px)",
+                          backgroundSize: "3px 3px",
+                        }}
+                      />
+                    </div>
+
+                    <div
+                      className="absolute inset-0 rounded-b-full border-2 border-green-300/20 pointer-events-none"
+                      style={{
+                        borderTopLeftRadius: "12px",
+                        borderTopRightRadius: "12px",
+                      }}
+                    />
+                    <div className="absolute bottom-0 left-0 right-0 h-4 bg-gradient-to-t from-green-600/20 to-transparent rounded-b-full" />
+                  </div>
+                </div>
+              </div>
+
+              <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent rounded-3xl opacity-20" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-accent to-transparent" />
+    </section>
+  );
+};
+
+const ServiceCard = ({
+  title,
+  description,
+  count,
+  icon,
+  bgColor,
+  iconBgColor,
+}) => (
+  <article
+    className={`${bgColor} rounded-xl p-5 sm:p-6 shadow-md hover:shadow-xl hover:shadow-gray-200 transform hover:-translate-y-1 transition duration-300 ease-in-out`}
+  >
+    <div
+      className={`w-10 h-10 sm:w-12 sm:h-12 ${iconBgColor} rounded-full flex items-center justify-center mb-3`}
+    >
+      <span className="text-lg sm:text-xl" role="img" aria-label={title}>
+        {icon}
+      </span>
+    </div>
+    <h3 className="text-base sm:text-lg md:text-xl font-bold mb-2 text-foreground">
+      {title}
+    </h3>
+    <p className="text-xs sm:text-sm md:text-base text-muted-foreground mb-4 min-h-[3rem]">
+      {description}
+    </p>
+    <div className="flex justify-between items-center pt-3 border-t border-border text-[11px] sm:text-xs md:text-sm">
+      <button
+        type="button"
+        className="text-accent font-semibold hover:text-accent/80 transition"
+      >
+        Explore Services &rarr;
+      </button>
+      <p className="text-muted-foreground">
+        {count} {count > 1 ? "services" : "service"} available
+      </p>
+    </div>
+  </article>
+);
+
+export default function ServicePage() {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState(null);
+  const navigate = useNavigate();
+
+  const services = {
+    testing: {
+      title: "Testing Services",
+      description:
+        "Comprehensive testing solutions for materials, environment, and quality assurance.",
+      icon: "🔬",
+      bgColor: "bg-white",
+      iconBgColor: "bg-blue-100",
+      items: [
+        "Building Materials",
+        "Couplers, Steel Bars",
+        "Tiles, Granite-Marbles",
+        "Timber & Plywood",
+        "Soil & Rock",
+        "NDT test",
+        "Geotechnical works",
+        "Geophysical Works",
+        "Load Tests & Pile Tests",
+        "Environmental",
+        "Atmospheric Pollution",
+        "Water",
+        "Food Testing",
+        "Metals and Alloys",
+        "RoSH Compliance",
+      ],
+    },
+    consulting: {
+      title: "Consulting Services",
+      description:
+        "Expert guidance for geotechnical, environmental, and structural projects.",
+      icon: "💼",
+      bgColor: "bg-white",
+      iconBgColor: "bg-blue-100",
+      items: [
+        "Geotechnical Consultancies",
+        "Environmental Impact Assessment",
+        "Structural Audit & Condition Assessment services",
+      ],
+    },
+    software: {
+      title: "Software Services",
+      description:
+        "Advanced AI implementation solutions for modern research and development.",
+      icon: "💻",
+      bgColor: "bg-white",
+      iconBgColor: "bg-blue-100",
+      items: ["AI implementation"],
+    },
+  };
+
+  return (
+    <div className="min-h-screen bg-background font-poppins">
+      <Helmet>
+        <title>Services | Ziksir</title>
+        <meta
+          name="description"
+          content="Explore Ziksir's comprehensive research and development services including testing, consulting, and software solutions."
+        />
+        <meta name="author" content="Ziksir" />
+        <meta property="og:title" content="Services | Ziksir" />
+        <meta
+          property="og:description"
+          content="Explore Ziksir's comprehensive research and development services."
+        />
+        <meta property="og:type" content="website" />
+      </Helmet>
+
+      {/* Header – same container behavior as Index.jsx */}
+      <header className="fixed top-0 w-full bg-background/95 backdrop-blur-sm border-b border-border z-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Navbar>
+            <NavBody>
+              {/* Use shared NavbarLogo for exact match with Index */}
+              <NavbarLogo onClick={() => navigate("/")} />
+
+              <ServiceNavItems
+                services={services}
+                openDropdown={openDropdown}
+                setOpenDropdown={setOpenDropdown}
+              />
+
+              <div className="ml-3 sm:ml-4">
+                <NavbarButton href="/auth">Login</NavbarButton>
+              </div>
+            </NavBody>
+
+            {/* Mobile nav (visible < lg) */}
+            <MobileNav>
+              <MobileNavHeader>
+                <NavbarLogo onClick={() => navigate("/")} />
+                <MobileNavToggle
+                  isOpen={isMobileMenuOpen}
+                  onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                />
+              </MobileNavHeader>
+
+              <MobileNavMenu
+                isOpen={isMobileMenuOpen}
+                onClose={() => setIsMobileMenuOpen(false)}
+              >
+                {Object.entries(services).map(([key, service]) => (
+                  <div key={key} className="py-1.5">
+                    <button
+                      onClick={() =>
+                        setOpenDropdown(openDropdown === key ? null : key)
+                      }
+                      className="w-full text-left text-foreground text-sm font-medium flex items-center justify-between px-3 py-1.5 hover:text-accent transition"
+                    >
+                      {service.title}
+                      <svg
+                        className={`w-4 h-4 transition-transform ${
+                          openDropdown === key ? "rotate-180" : ""
+                        }`}
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
+                          d="M19 9l-7 7-7-7"
+                        />
+                      </svg>
+                    </button>
+                    {openDropdown === key && (
+                      <div className="bg-accent/5 rounded mt-1 py-1 ml-2">
+                        {service.items.map((item, idx) => (
+                          <button
+                            key={idx}
+                            type="button"
+                            className="block w-full text-left px-4 py-1.5 text-xs text-muted-foreground hover:text-accent transition"
+                          >
+                            {item}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ))}
+                <div className="flex w-full flex-col gap-3 mt-4">
+                  <NavbarButton
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="w-full"
+                    variant="primary"
+                    href="/auth"
+                  >
+                    Login
+                  </NavbarButton>
+                </div>
+              </MobileNavMenu>
+            </MobileNav>
+          </Navbar>
+        </div>
+      </header>
+
+      <main>
+        <Hero />
+
+        {/* Services grid */}
+        <section
+          id="services-section"
+          className="py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 bg-background"
+        >
+          <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            <ServiceCard
+              title={services.testing.title}
+              description={services.testing.description}
+              count={services.testing.items.length}
+              icon={services.testing.icon}
+              bgColor={services.testing.bgColor}
+              iconBgColor={services.testing.iconBgColor}
+            />
+            <ServiceCard
+              title={services.consulting.title}
+              description={services.consulting.description}
+              count={services.consulting.items.length}
+              icon={services.consulting.icon}
+              bgColor={services.consulting.bgColor}
+              iconBgColor={services.consulting.iconBgColor}
+            />
+            <ServiceCard
+              title={services.software.title}
+              description={services.software.description}
+              count={services.software.items.length}
+              icon={services.software.icon}
+              bgColor={services.software.bgColor}
+              iconBgColor={services.software.iconBgColor}
+            />
+          </div>
+        </section>
+
+        {/* Trust section */}
+        <section className="py-10 sm:py-12 px-4 sm:px-6 lg:px-8 bg-navy text-center">
+          <p className="text-sm sm:text-base md:text-lg font-medium text-muted-foreground">
+            Trusted by{" "}
+            <span className="text-foreground font-bold">100+ clients</span>{" "}
+            including major government and private institutions.
+          </p>
+        </section>
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-navy py-8 sm:py-10 px-4">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
+            <div>
+              <div className="font-sans text-2xl sm:text-3xl font-bold text-accent mb-3">
+                ziksir
+              </div>
+              <p className="text-muted-foreground font-open-sans text-sm sm:text-base">
+                Connecting researchers with world-class infrastructure for
+                advancing science.
+              </p>
+            </div>
+            <div>
+              <h4 className="text-foreground font-bold mb-3 text-sm sm:text-base">
+                Quick Links
+              </h4>
+              <ul className="space-y-1.5 text-sm text-muted-foreground">
+                <li>
+                  <a href="/" className="hover:text-accent transition">
+                    Home
+                  </a>
+                </li>
+                <li>
+                  <a href="/service" className="hover:text-accent transition">
+                    Services
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/industries"
+                    className="hover:text-accent transition"
+                  >
+                    Industries
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="text-foreground font-bold mb-3 text-sm sm:text-base">
+                Support
+              </h4>
+              <ul className="space-y-1.5 text-sm text-muted-foreground">
+                <li>
+                  <a href="#contact" className="hover:text-accent transition">
+                    Contact
+                  </a>
+                </li>
+                <li>
+                  <a href="/" className="hover:text-accent transition">
+                    FAQ
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="text-foreground font-bold mb-3 text-sm sm:text-base">
+                Follow
+              </h4>
+              <div className="flex items-center gap-4">
+                <a
+                  href="#"
+                  className="text-accent hover:text-foreground transition"
+                  aria-label="LinkedIn"
+                >
+                  <i className="fab fa-linkedin text-xl" />
+                </a>
+                <a
+                  href="#"
+                  className="text-accent hover:text-foreground transition"
+                  aria-label="Twitter"
+                >
+                  <i className="fab fa-twitter text-xl" />
+                </a>
+              </div>
+            </div>
+          </div>
+          <div className="border-t border-border mt-8 pt-6 text-center text-xs sm:text-sm text-muted-foreground">
+            <p>&copy; {new Date().getFullYear()} ziksir. All rights reserved.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
