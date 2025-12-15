@@ -32,6 +32,8 @@ import PrototypePage from "./pages/Prototype.jsx";
 import ConsultReq from "./pages/ConsultingReq.jsx";
 import ProfPage from "./pages/Profs.jsx";
 import ServicePage from "./pages/Services.jsx";
+import FoodTesting from "./pages/testing/FoodTesting.jsx";
+import FoodTestingDetails from "./pages/testing/FoodTestingDetails.jsx";
 
 const queryClient = new QueryClient();
 
@@ -47,6 +49,8 @@ const App = () => (
           <Route path="/search" element={<SearchPage />} />
           <Route path="/industries" element={<IndustryInfo />} />
           <Route path="/services" element={<ServicePage />} />
+          <Route path="/testing/food-testing" element={<FoodTesting />} />
+          <Route path="/testing/food-testing-details" element={<FoodTestingDetails />} />
           <Route path="/auth" element={<Auth />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route
