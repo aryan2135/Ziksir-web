@@ -212,53 +212,97 @@ export default function FoodTestingDetails() {
             </div>
           </section>
 
-          {/* Testing Categories */}
+          {/* Food Industries */}
           <section className="mb-12">
             <h2 className="text-3xl font-bold text-blue-800 mb-6">
-              Sectors and Testing Categories
+              Food Industries We Serve
             </h2>
             <div className="grid md:grid-cols-3 gap-6">
               {[
                 {
+                  category: "Baby Food",
+                  description: "Complete testing for infant nutrition and safety",
+                },
+                {
+                  category: "Fats and Oils",
+                  description: "Quality and authenticity testing for lipids",
+                },
+                {
+                  category: "Fruits and Vegetables",
+                  description: "Fresh, frozen, and processed produce testing",
+                },
+                {
+                  category: "Grains and Grain Products",
+                  description: "Cereals, flour, and grain-based foods",
+                },
+                {
+                  category: "Meat and Meat Products",
+                  description: "Fresh, processed, and packaged meat testing",
+                },
+                {
+                  category: "Nuts and Dried Fruits",
+                  description: "Quality and contaminant testing",
+                },
+                {
                   category: "Dairy Products",
-                  items: ["Milk", "Cheese", "Yogurt", "Butter", "Ice Cream"],
+                  description: "Milk, cheese, yogurt, and dairy derivatives",
                 },
                 {
-                  category: "Meat & Poultry",
-                  items: ["Fresh Meat", "Processed Meat", "Seafood", "Eggs"],
-                },
-                {
-                  category: "Fruits & Vegetables",
-                  items: ["Fresh Produce", "Frozen", "Canned", "Dried"],
-                },
-                {
-                  category: "Grains & Cereals",
-                  items: ["Rice", "Wheat", "Oats", "Breakfast Cereals"],
+                  category: "Seafood",
+                  description: "Fish, shellfish, and aquaculture products",
                 },
                 {
                   category: "Beverages",
-                  items: ["Juices", "Soft Drinks", "Tea", "Coffee", "Water"],
-                },
-                {
-                  category: "Processed Foods",
-                  items: ["Snacks", "Bakery", "Ready Meals", "Confectionery"],
+                  description: "Soft drinks, juices, water, and alcoholic beverages",
                 },
               ].map((sector, index) => (
                 <div
                   key={index}
                   className="bg-gradient-to-br from-blue-50 to-violet-50 rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow"
                 >
-                  <h3 className="font-bold text-xl text-gray-800 mb-4">
+                  <h3 className="font-bold text-xl text-gray-800 mb-2">
                     {sector.category}
                   </h3>
-                  <ul className="space-y-2">
-                    {sector.items.map((item, idx) => (
-                      <li key={idx} className="text-gray-600 flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 bg-blue-600 rounded-full"></span>
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
+                  <p className="text-gray-600 text-sm">{sector.description}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Testing Services Categories */}
+          <section className="mb-12">
+            <h2 className="text-3xl font-bold text-blue-800 mb-6">
+              Testing Services Categories
+            </h2>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {[
+                "Allergen Testing",
+                "Authenticity Testing",
+                "Carbohydrates Analysis",
+                "Dioxins and POPs",
+                "Food Irradiation Detection",
+                "GMO Testing",
+                "Heavy Metals Analysis",
+                "Meat Speciation",
+                "Melamine Testing",
+                "Microbiology Testing",
+                "Molecular Biology (DNA/Protein)",
+                "Mycotoxin Testing",
+                "Nutritional Analysis",
+                "Organic Contaminants",
+                "Pesticide Residues",
+                "Residual DNA Testing",
+                "Veterinary Drug Residues",
+                "Vitamins Analysis",
+              ].map((service, index) => (
+                <div
+                  key={index}
+                  className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 hover:shadow-md transition-shadow"
+                >
+                  <div className="flex items-center gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-green-600 flex-shrink-0" />
+                    <span className="text-gray-700 font-medium">{service}</span>
+                  </div>
                 </div>
               ))}
             </div>
