@@ -1,6 +1,7 @@
 export interface Equipment extends Document {
     name: string;
     type: string;
+    category: string;  // ← NEW LINE - This defines category field
     equipmentLocation: string;
     status: 'available' | 'unavailable' | 'maintenance';
     lastMaintenance?: Date;

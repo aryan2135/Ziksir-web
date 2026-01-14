@@ -15,6 +15,19 @@ class EquipmentService {
         return await Equipment.countDocuments();
     }
 
+    // ← NEW METHOD 1: Get all unique categories for dropdown
+    async getCategories(): Promise<string[]> {
+        // This fetches all unique category values from database
+        const categories = await Equipment.distinct('category');
+        return categories;
+    }
+
+    // ← NEW METHOD 2: Get equipment filtered by category
+    async getEquipmentByCategory(category: string): Promise<EquipmentInterface[]> {
+        // This finds all equipment where category matches
+        return await Equipment.find({ category: category });
+    }
+
     async getEquipmentById(id: string): Promise<EquipmentInterface | null> {
         return await Equipment.findById(id);
     }

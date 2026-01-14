@@ -1,6 +1,7 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet";
+import { gsap } from "gsap";
 import {
   Navbar,
   NavBody,
@@ -52,11 +53,10 @@ const ServiceNavItems = ({ services, openDropdown, setOpenDropdown }) => {
 
           {/* Desktop dropdown */}
           <div
-            className={`absolute top-full left-0 pt-2 transition-all duration-200 ${
-              openDropdown === key
-                ? "opacity-100 visible"
-                : "opacity-0 invisible pointer-events-none"
-            }`}
+            className={`absolute top-full left-0 pt-2 transition-all duration-200 ${openDropdown === key
+              ? "opacity-100 visible"
+              : "opacity-0 invisible pointer-events-none"
+              }`}
           >
             <div className="min-w-[240px] bg-background border border-border rounded-xl shadow-xl py-2">
               {service.items.map((item, idx) => (
@@ -77,10 +77,192 @@ const ServiceNavItems = ({ services, openDropdown, setOpenDropdown }) => {
 };
 
 const Hero = () => {
-  const [isLoaded, setIsLoaded] = React.useState(false);
+  const bgShape1Ref = useRef(null);
+  const bgShape2Ref = useRef(null);
+  const bgShape3Ref = useRef(null);
+  const leftContentRef = useRef(null);
+  const rightContentRef = useRef(null);
+  const pulseRef = useRef(null);
+  const circle1Ref = useRef(null);
+  const circle2Ref = useRef(null);
+  const float1Ref = useRef(null);
+  const float2Ref = useRef(null);
+  const float3Ref = useRef(null);
+  const liquidDropsRef = useRef([]);
+  const testTubeRef = useRef(null);
+  const liquidFillRef = useRef(null);
+  const liquidGlimmerRef = useRef(null);
+  const bubblesRef = useRef([]);
 
-  React.useEffect(() => {
-    setIsLoaded(true);
+  useEffect(() => {
+    // Background floating shapes
+    gsap.to(bgShape1Ref.current, {
+      y: 30,
+      duration: 6,
+      ease: "sine.inOut",
+      repeat: -1,
+      yoyo: true,
+    });
+
+    gsap.to(bgShape2Ref.current, {
+      y: 30,
+      duration: 8,
+      ease: "sine.inOut",
+      repeat: -1,
+      yoyo: true,
+      delay: 2,
+    });
+
+    gsap.to(bgShape3Ref.current, {
+      y: 30,
+      duration: 7,
+      ease: "sine.inOut",
+      repeat: -1,
+      yoyo: true,
+      delay: 4,
+    });
+
+    // Entry animations
+    gsap.fromTo(
+      leftContentRef.current,
+      { opacity: 0, x: -32 },
+      { opacity: 1, x: 0, duration: 0.8, ease: "power2.out" }
+    );
+
+    gsap.fromTo(
+      rightContentRef.current,
+      { opacity: 0, x: 32 },
+      { opacity: 1, x: 0, duration: 0.8, ease: "power2.out", delay: 0.2 }
+    );
+
+    // Soft pulse animation
+    gsap.to(pulseRef.current, {
+      opacity: 0.8,
+      duration: 3,
+      ease: "sine.inOut",
+      repeat: -1,
+      yoyo: true,
+    });
+
+    // Rotating circles
+    gsap.to(circle1Ref.current, {
+      rotation: 360,
+      duration: 20,
+      ease: "none",
+      repeat: -1,
+    });
+
+    gsap.to(circle2Ref.current, {
+      rotation: -360,
+      duration: 30,
+      ease: "none",
+      repeat: -1,
+    });
+
+    // Floating elements
+    gsap.to(float1Ref.current, {
+      y: 20,
+      duration: 4,
+      ease: "sine.inOut",
+      repeat: -1,
+      yoyo: true,
+    });
+
+    gsap.to(float2Ref.current, {
+      y: 20,
+      duration: 5,
+      ease: "sine.inOut",
+      repeat: -1,
+      yoyo: true,
+      delay: 0.5,
+    });
+
+    gsap.to(float3Ref.current, {
+      y: 12,
+      duration: 6,
+      ease: "sine.inOut",
+      repeat: -1,
+      yoyo: true,
+    });
+
+    // Liquid drops
+    liquidDropsRef.current.forEach((drop, index) => {
+      const delays = [0, 0.4, 0.8];
+      gsap.fromTo(
+        drop,
+        { y: -80, opacity: 0 },
+        {
+          y: 20,
+          opacity: 1,
+          duration: 3,
+          ease: "power1.in",
+          repeat: -1,
+          delay: delays[index],
+          onRepeat: function () {
+            gsap.to(this.targets()[0], { opacity: 0, duration: 0.3 });
+          },
+        }
+      );
+    });
+
+    // Test tube glow
+    const glowTimeline = gsap.timeline({ repeat: -1 });
+    glowTimeline.to(testTubeRef.current, {
+      boxShadow:
+        "0 0 30px rgba(34, 197, 94, 0.5), inset 0 0 30px rgba(34, 197, 94, 0.2)",
+      duration: 1.5,
+      ease: "sine.inOut",
+    });
+    glowTimeline.to(testTubeRef.current, {
+      boxShadow:
+        "0 0 20px rgba(34, 197, 94, 0.3), inset 0 0 20px rgba(34, 197, 94, 0.1)",
+      duration: 1.5,
+      ease: "sine.inOut",
+    });
+
+    // Liquid fill animation
+    gsap.fromTo(
+      liquidFillRef.current,
+      { height: "0%" },
+      {
+        height: "50%",
+        duration: 8,
+        ease: "power1.inOut",
+        repeat: -1,
+        delay: 0.4,
+      }
+    );
+
+    // Liquid glimmer
+    gsap.to(liquidGlimmerRef.current, {
+      opacity: 1,
+      duration: 2,
+      ease: "sine.inOut",
+      repeat: -1,
+      yoyo: true,
+    });
+
+    // Bubbles rising
+    bubblesRef.current.forEach((bubble, index) => {
+      const delays = [0, 0.5, 1, 1.5];
+      const durations = [2.5, 3, 2.8, 3.2];
+      gsap.fromTo(
+        bubble,
+        { y: 0, x: 0, opacity: 0 },
+        {
+          y: -20,
+          x: 5,
+          opacity: 1,
+          duration: durations[index],
+          ease: "power1.in",
+          repeat: -1,
+          delay: delays[index],
+          onRepeat: function () {
+            gsap.to(this.targets()[0], { opacity: 0, duration: 0.3 });
+          },
+        }
+      );
+    });
   }, []);
 
   const scrollToServices = () => {
@@ -90,94 +272,26 @@ const Hero = () => {
 
   return (
     <section className="relative min-h-screen pt-24 sm:pt-28 lg:pt-32 pb-12 sm:pb-16 lg:pb-20 overflow-hidden bg-gradient-to-br from-blue-50 via-white to-violet-100">
-      {/* Background shapes (unchanged) */}
+      {/* Background shapes */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div
+          ref={bgShape1Ref}
           className="absolute top-10 left-0 w-60 h-60 sm:w-72 sm:h-72 bg-gradient-to-br from-blue-200/30 to-purple-200/30 rounded-full mix-blend-multiply filter blur-3xl"
-          style={{ animation: "float 6s ease-in-out infinite" }}
         />
         <div
+          ref={bgShape2Ref}
           className="absolute -bottom-8 right-0 w-64 h-64 sm:w-80 sm:h-80 bg-gradient-to-br from-purple-200/30 to-blue-200/30 rounded-full mix-blend-multiply filter blur-3xl"
-          style={{ animation: "float 8s ease-in-out infinite 2s" }}
         />
         <div
+          ref={bgShape3Ref}
           className="absolute top-1/2 left-1/3 w-52 h-52 sm:w-60 sm:h-60 bg-gradient-to-br from-violet-200/20 to-blue-200/20 rounded-full mix-blend-multiply filter blur-3xl"
-          style={{ animation: "float 7s ease-in-out infinite 4s" }}
         />
-
-        <style>{`
-          @keyframes float {
-            0%, 100 { transform: translateY(0px); }
-            50% { transform: translateY(30px); }
-          }
-          @keyframes slideInLeft {
-            from { opacity: 0; transform: translateX(-32px); }
-            to { opacity: 1; transform: translateX(0); }
-          }
-          @keyframes slideInRight {
-            from { opacity: 0; transform: translateX(32px); }
-            to { opacity: 1; transform: translateX(0); }
-          }
-          @keyframes softPulse {
-            0%, 100% { opacity: 0.6; }
-            50% { opacity: 0.8; }
-          }
-          @keyframes rotateClockwise {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-          }
-          @keyframes rotateCounterClockwise {
-            from { transform: rotate(360deg); }
-            to { transform: rotate(0deg); }
-          }
-          @keyframes gentleFloat {
-            0%, 100% { transform: translateY(0px) rotate(45deg); }
-            50% { transform: translateY(20px) rotate(45deg); }
-          }
-          @keyframes gentleFloat2 {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(20px); }
-          }
-          @keyframes gentleFloat3 {
-            0%, 100% { transform: translateY(0px) rotate(12deg); }
-            50% { transform: translateY(12px) rotate(12deg); }
-          }
-          @keyframes liquidFall {
-            0% { transform: translateY(-80px); opacity: 0; }
-            10% { opacity: 1; }
-            90% { opacity: 1; }
-            100% { transform: translateY(20px); opacity: 0; }
-          }
-          @keyframes liquidFill {
-            0%, 40% { height: 0%; }
-            100% { height: 50%; }
-          }
-          @keyframes testTubeGlow {
-            0%, 100% { box-shadow: 0 0 20px rgba(34, 197, 94, 0.3), inset 0 0 20px rgba(34, 197, 94, 0.1); }
-            50% { box-shadow: 0 0 30px rgba(34, 197, 94, 0.5), inset 0 0 30px rgba(34, 197, 94, 0.2); }
-          }
-          @keyframes liquidGlimmer {
-            0%, 100% { opacity: 0.8; }
-            50% { opacity: 1; }
-          }
-          @keyframes bubbleRise {
-            0% { transform: translateY(0) translateX(0); opacity: 0; }
-            10% { opacity: 1; }
-            90% { opacity: 1; }
-            100% { transform: translateY(-20px) translateX(5px); opacity: 0; }
-          }
-        `}</style>
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           {/* Left content */}
-          <div
-            className="space-y-6 sm:space-y-8"
-            style={{
-              animation: isLoaded ? "slideInLeft 0.8s ease-out" : "none",
-            }}
-          >
+          <div ref={leftContentRef} className="space-y-6 sm:space-y-8">
             <div className="inline-block">
               <span className="inline-block px-4 py-2 bg-gradient-to-r from-blue-100 to-purple-100 rounded-full text-xs sm:text-sm font-semibold text-primary">
                 ✨ Next-Generation R&D Infrastructure
@@ -234,48 +348,41 @@ const Hero = () => {
             </div>
           </div>
 
-          {/* Right illustration (same, responsive heights) */}
+          {/* Right illustration */}
           <div
+            ref={rightContentRef}
             className="relative h-72 sm:h-[380px] lg:h-[480px]"
-            style={{
-              animation: isLoaded
-                ? "slideInRight 0.8s ease-out 0.2s both"
-                : "none",
-            }}
           >
             <div className="absolute inset-0 bg-gradient-to-br from-blue-400/20 via-purple-400/20 to-violet-400/20 rounded-3xl backdrop-blur-sm border border-white/20" />
             <div className="relative w-full h-full flex items-center justify-center overflow-hidden rounded-3xl">
               <div className="absolute inset-0 flex items-center justify-center">
                 <div
+                  ref={pulseRef}
                   className="absolute w-24 h-24 sm:w-32 sm:h-32 bg-gradient-to-br from-blue-500/40 to-purple-500/40 rounded-full blur-2xl"
-                  style={{ animation: "softPulse 3s ease-in-out infinite" }}
+                  style={{ opacity: 0.6 }}
                 />
                 <div
+                  ref={circle1Ref}
                   className="absolute w-36 h-36 sm:w-48 sm:h-48 border-2 border-blue-400/30 rounded-full"
-                  style={{
-                    animation: "rotateClockwise 20s linear infinite",
-                  }}
                 />
                 <div
+                  ref={circle2Ref}
                   className="absolute w-48 h-48 sm:w-64 sm:h-64 border-2 border-purple-400/20 rounded-full"
-                  style={{
-                    animation: "rotateCounterClockwise 30s linear infinite",
-                  }}
                 />
 
                 <div
+                  ref={float1Ref}
                   className="absolute top-10 right-8 w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-br from-accent to-blue-500 rounded-2xl opacity-80"
-                  style={{ animation: "gentleFloat 4s ease-in-out infinite" }}
+                  style={{ transform: "rotate(45deg)" }}
                 />
                 <div
+                  ref={float2Ref}
                   className="absolute bottom-14 left-8 w-9 h-9 sm:w-12 sm:h-12 bg-gradient-to-br from-purple-500 to-accent rounded-full"
-                  style={{
-                    animation: "gentleFloat2 5s ease-in-out infinite 0.5s",
-                  }}
                 />
                 <div
+                  ref={float3Ref}
                   className="absolute top-1/3 -right-6 w-14 h-14 sm:w-20 sm:h-20 bg-gradient-to-br from-blue-400 to-purple-400 rounded-lg opacity-60"
-                  style={{ animation: "gentleFloat3 6s ease-in-out infinite" }}
+                  style={{ transform: "rotate(12deg)" }}
                 />
 
                 {/* Test tube */}
@@ -286,74 +393,61 @@ const Hero = () => {
                   >
                     <div className="absolute -top-12 left-1/2 -translate-x-1/2 w-full">
                       <div
+                        ref={(el) => (liquidDropsRef.current[0] = el)}
                         className="absolute left-1/2 -translate-x-1/2 w-2.5 h-2.5 sm:w-3 sm:h-3 bg-gradient-to-b from-green-300 to-green-500 rounded-full shadow-lg"
                         style={{
-                          animation: "liquidFall 3s ease-in infinite",
                           filter:
                             "drop-shadow(0 0 8px rgba(34, 197, 94, 0.6))",
                         }}
                       />
                       <div
+                        ref={(el) => (liquidDropsRef.current[1] = el)}
                         className="absolute left-1/4 w-2 h-2 bg-gradient-to-b from-green-300 to-green-500 rounded-full shadow-lg"
-                        style={{
-                          animation: "liquidFall 3s ease-in infinite 0.4s",
-                        }}
                       />
                       <div
+                        ref={(el) => (liquidDropsRef.current[2] = el)}
                         className="absolute right-1/4 w-2 h-2 bg-gradient-to-b from-green-300 to-green-500 rounded-full shadow-lg"
-                        style={{
-                          animation: "liquidFall 3s ease-in infinite 0.8s",
-                        }}
                       />
                     </div>
 
                     <div
+                      ref={testTubeRef}
                       className="absolute inset-0 rounded-b-full border-4 border-green-500 bg-gradient-to-br from-white/10 to-white/5 overflow-hidden backdrop-blur-sm"
                       style={{
                         borderTopLeftRadius: "12px",
                         borderTopRightRadius: "12px",
-                        animation: "testTubeGlow 3s ease-in-out infinite",
+                        boxShadow:
+                          "0 0 20px rgba(34, 197, 94, 0.3), inset 0 0 20px rgba(34, 197, 94, 0.1)",
                       }}
                     >
                       <div
+                        ref={liquidFillRef}
                         className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-green-500 via-green-400 to-transparent"
                         style={{
-                          animation: "liquidFill 8s ease-in-out infinite",
                           filter:
                             "drop-shadow(0 4px 8px rgba(34, 197, 94, 0.3))",
                         }}
                       />
                       <div
+                        ref={liquidGlimmerRef}
                         className="absolute left-0 right-0 h-1 bg-gradient-to-r from-transparent via-green-200 to-transparent"
-                        style={{
-                          animation:
-                            "liquidFill 8s ease-in-out infinite, liquidGlimmer 2s ease-in-out infinite",
-                          opacity: 0.6,
-                        }}
+                        style={{ opacity: 0.6 }}
                       />
                       <div
+                        ref={(el) => (bubblesRef.current[0] = el)}
                         className="absolute bottom-3 left-1/4 w-1 h-1 bg-green-300 rounded-full"
-                        style={{
-                          animation: "bubbleRise 2.5s ease-in infinite",
-                        }}
                       />
                       <div
+                        ref={(el) => (bubblesRef.current[1] = el)}
                         className="absolute bottom-4 left-1/3 w-0.5 h-0.5 bg-green-200 rounded-full"
-                        style={{
-                          animation: "bubbleRise 3s ease-in infinite 0.5s",
-                        }}
                       />
                       <div
+                        ref={(el) => (bubblesRef.current[2] = el)}
                         className="absolute bottom-2 right-1/4 w-1 h-1 bg-green-300 rounded-full"
-                        style={{
-                          animation: "bubbleRise 2.8s ease-in infinite 1s",
-                        }}
                       />
                       <div
+                        ref={(el) => (bubblesRef.current[3] = el)}
                         className="absolute bottom-5 right-1/3 w-0.5 h-0.5 bg-green-200 rounded-full"
-                        style={{
-                          animation: "bubbleRise 3.2s ease-in infinite 1.5s",
-                        }}
                       />
                     </div>
 
@@ -403,34 +497,57 @@ const ServiceCard = ({
   icon,
   bgColor,
   iconBgColor,
+  onClick,
 }) => (
   <article
-    className={`${bgColor} rounded-xl p-5 sm:p-6 shadow-md hover:shadow-xl hover:shadow-gray-200 transform hover:-translate-y-1 transition duration-300 ease-in-out`}
+    className="group relative bg-gradient-to-br from-white via-gray-50/30 to-blue-50/20 rounded-2xl p-6 sm:p-8 shadow-lg hover:shadow-2xl backdrop-blur-sm border border-gray-100/50 transform hover:-translate-y-2 transition-all duration-500 ease-out cursor-pointer overflow-hidden"
+    onClick={onClick}
   >
-    <div
-      className={`w-10 h-10 sm:w-12 sm:h-12 ${iconBgColor} rounded-full flex items-center justify-center mb-3`}
-    >
-      <span className="text-lg sm:text-xl" role="img" aria-label={title}>
-        {icon}
-      </span>
+    {/* Subtle background gradient overlay */}
+    <div className="absolute inset-0 bg-gradient-to-br from-blue-500/0 via-purple-500/0 to-blue-500/0 group-hover:from-blue-500/5 group-hover:via-purple-500/5 group-hover:to-blue-500/5 transition-all duration-700 rounded-2xl" />
+
+    {/* Animated border effect on hover */}
+    <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+      <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-blue-500/20 via-purple-500/20 to-blue-500/20 blur-sm" />
     </div>
-    <h3 className="text-base sm:text-lg md:text-xl font-bold mb-2 text-foreground">
-      {title}
-    </h3>
-    <p className="text-xs sm:text-sm md:text-base text-muted-foreground mb-4 min-h-[3rem]">
-      {description}
-    </p>
-    <div className="flex justify-between items-center pt-3 border-t border-border text-[11px] sm:text-xs md:text-sm">
-      <button
-        type="button"
-        className="text-accent font-semibold hover:text-accent/80 transition"
-      >
-        Explore Services &rarr;
-      </button>
-      <p className="text-muted-foreground">
-        {count} {count > 1 ? "services" : "service"} available
+
+    {/* Content */}
+    <div className="relative z-10">
+      {/* Icon with enhanced styling */}
+      <div className={`inline-flex w-14 h-14 sm:w-16 sm:h-16 ${iconBgColor} rounded-2xl items-center justify-center mb-5 shadow-md group-hover:shadow-lg group-hover:scale-110 transition-all duration-300`}>
+        <span className="text-2xl sm:text-3xl filter drop-shadow-sm" role="img" aria-label={title}>
+          {icon}
+        </span>
+      </div>
+      {/* Title with gradient on hover */}
+      <h3 className="text-xl sm:text-2xl font-bold mb-3 text-foreground group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:to-purple-600 group-hover:bg-clip-text group-hover:text-transparent transition-all duration-300">
+        {title}
+      </h3>
+      {/* Description with improved spacing */}
+      <p className="text-sm sm:text-base text-muted-foreground/90 mb-6 leading-relaxed min-h-[4rem]">
+        {description}
       </p>
+      {/* Enhanced CTA button */}
+      <div className="flex justify-between items-center pt-4 border-t border-gray-200/60">
+        <button
+          type="button"
+          className="inline-flex items-center gap-2 text-sm sm:text-base font-semibold text-blue-600 group-hover:text-purple-600 transition-all duration-300"
+        >
+          <span>Explore Services</span>
+          <svg
+            className="w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-300"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
     </div>
+
+    {/* Decorative corner element */}
+    <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-bl from-blue-400/10 to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
   </article>
 );
 
@@ -448,21 +565,15 @@ export default function ServicePage() {
       bgColor: "bg-white",
       iconBgColor: "bg-blue-100",
       items: [
+        "Agro-Testing",
         "Building Materials",
-        "Couplers, Steel Bars",
-        "Tiles, Granite-Marbles",
-        "Timber & Plywood",
-        "Soil & Rock",
-        "NDT test",
         "Geotechnical works",
         "Geophysical Works",
-        "Load Tests & Pile Tests",
-        "Environmental",
+        "Environmental Testing",
         "Atmospheric Pollution",
         "Water",
         "Food Testing",
-        "Metals and Alloys",
-        "RoSH Compliance",
+        "Construction Material Testing",
       ],
     },
     consulting: {
@@ -549,9 +660,8 @@ export default function ServicePage() {
                     >
                       {service.title}
                       <svg
-                        className={`w-4 h-4 transition-transform ${
-                          openDropdown === key ? "rotate-180" : ""
-                        }`}
+                        className={`w-4 h-4 transition-transform ${openDropdown === key ? "rotate-180" : ""
+                          }`}
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -611,6 +721,7 @@ export default function ServicePage() {
               icon={services.testing.icon}
               bgColor={services.testing.bgColor}
               iconBgColor={services.testing.iconBgColor}
+              onClick={() => navigate("/testing")}
             />
             <ServiceCard
               title={services.consulting.title}
@@ -619,6 +730,7 @@ export default function ServicePage() {
               icon={services.consulting.icon}
               bgColor={services.consulting.bgColor}
               iconBgColor={services.consulting.iconBgColor}
+              onClick={() => navigate("/consulting")}
             />
             <ServiceCard
               title={services.software.title}
@@ -627,6 +739,7 @@ export default function ServicePage() {
               icon={services.software.icon}
               bgColor={services.software.bgColor}
               iconBgColor={services.software.iconBgColor}
+              onClick={() => navigate("/software")}
             />
           </div>
         </section>
@@ -642,83 +755,130 @@ export default function ServicePage() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-navy py-8 sm:py-10 px-4">
+      <footer className="bg-navy py-8 sm:py-12 px-4">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
             <div>
-              <div className="font-sans text-2xl sm:text-3xl font-bold text-accent mb-3">
+              <div className="font-sans text-2xl sm:text-3xl font-bold text-accent mb-4">
                 ziksir
               </div>
               <p className="text-muted-foreground font-open-sans text-sm sm:text-base">
-                Connecting researchers with world-class infrastructure for
-                advancing science.
+                Connecting researchers with the infrastructure they need to advance science.
               </p>
-            </div>
-            <div>
-              <h4 className="text-foreground font-bold mb-3 text-sm sm:text-base">
-                Quick Links
-              </h4>
-              <ul className="space-y-1.5 text-sm text-muted-foreground">
-                <li>
-                  <a href="/" className="hover:text-accent transition">
-                    Home
-                  </a>
-                </li>
-                <li>
-                  <a href="/service" className="hover:text-accent transition">
-                    Services
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/industries"
-                    className="hover:text-accent transition"
-                  >
-                    Industries
-                  </a>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="text-foreground font-bold mb-3 text-sm sm:text-base">
-                Support
-              </h4>
-              <ul className="space-y-1.5 text-sm text-muted-foreground">
-                <li>
-                  <a href="#contact" className="hover:text-accent transition">
-                    Contact
-                  </a>
-                </li>
-                <li>
-                  <a href="/" className="hover:text-accent transition">
-                    FAQ
-                  </a>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="text-foreground font-bold mb-3 text-sm sm:text-base">
-                Follow
-              </h4>
-              <div className="flex items-center gap-4">
+              {/* Social Media Icons */}
+              <div className="flex items-center gap-4 mt-4">
                 <a
-                  href="#"
+                  href="https://www.instagram.com/yourprofile"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-accent hover:text-foreground transition"
+                  aria-label="Instagram"
+                >
+                  <i className="fab fa-instagram text-2xl"></i>
+                </a>
+                <a
+                  href="https://www.linkedin.com/company/yourcompany"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-accent hover:text-foreground transition"
                   aria-label="LinkedIn"
                 >
-                  <i className="fab fa-linkedin text-xl" />
+                  <i className="fab fa-linkedin text-2xl"></i>
                 </a>
                 <a
-                  href="#"
+                  href="https://www.facebook.com/yourpage"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-accent hover:text-foreground transition"
-                  aria-label="Twitter"
+                  aria-label="Facebook"
                 >
-                  <i className="fab fa-twitter text-xl" />
+                  <i className="fab fa-facebook text-2xl"></i>
                 </a>
               </div>
             </div>
+            <div>
+              <h4 className="font-semibold mb-4 text-accent text-sm sm:text-base">
+                Product
+              </h4>
+              <ul className="space-y-2 text-muted-foreground font-open-sans text-xs sm:text-sm">
+                <li>
+                  <a href="#features" className="hover:text-accent transition-colors">
+                    Features
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:text-accent transition-colors">
+                    Pricing
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:text-accent transition-colors">
+                    API
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:text-accent transition-colors">
+                    Integrations
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold mb-4 text-accent text-sm sm:text-base">
+                Company
+              </h4>
+              <ul className="space-y-2 text-muted-foreground font-open-sans text-xs sm:text-sm">
+                <li>
+                  <a href="#" className="hover:text-accent transition-colors">
+                    About
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:text-accent transition-colors">
+                    Blog
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:text-accent transition-colors">
+                    Careers
+                  </a>
+                </li>
+                <li>
+                  <a href="#contact" className="hover:text-accent transition-colors">
+                    Contact
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold mb-4 text-accent text-sm sm:text-base">
+                Support
+              </h4>
+              <ul className="space-y-2 text-muted-foreground font-open-sans text-xs sm:text-sm">
+                <li>
+                  <a href="#" className="hover:text-accent transition-colors">
+                    Help Center
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:text-accent transition-colors">
+                    Documentation
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:text-accent transition-colors">
+                    Status
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:text-accent transition-colors">
+                    Security
+                  </a>
+                </li>
+              </ul>
+            </div>
           </div>
-          <div className="border-t border-border mt-8 pt-6 text-center text-xs sm:text-sm text-muted-foreground">
+          <div className="mt-6 sm:mt-8 pt-6 sm:pt-8 text-center text-muted-foreground font-open-sans text-xs sm:text-sm">
             <p>&copy; {new Date().getFullYear()} ziksir. All rights reserved.</p>
           </div>
         </div>

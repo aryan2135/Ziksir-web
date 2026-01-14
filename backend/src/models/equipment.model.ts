@@ -4,6 +4,7 @@ import { Equipment as EquipmentInterface } from "../interfaces/equipment.interfa
 const EquipmentSchema = new Schema<EquipmentInterface>({
     name: { type: String, required: true },
     type: { type: String, required: true },
+    category: { type: String, required: true }, // ← NEW LINE - Database field for category
     equipmentLocation: { type: String },
     status: {
         type: String,
@@ -15,12 +16,12 @@ const EquipmentSchema = new Schema<EquipmentInterface>({
     updatedAt: { type: Date, default: Date.now },
     descriptionFields: [
         {
-        key: { type: String, required: true },
-        value: { type: Schema.Types.Mixed, required: true },
+            key: { type: String, required: true },
+            value: { type: Schema.Types.Mixed, required: true },
         },
     ],
-    quantity: {type: Number, default: 1},
-    available: {type: Number, default: 1},
+    quantity: { type: Number, default: 1 },
+    available: { type: Number, default: 1 },
 });
 
 export const Equipment = mongoose.model<EquipmentInterface>('Equipment', EquipmentSchema);

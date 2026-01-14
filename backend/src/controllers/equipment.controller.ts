@@ -13,20 +13,41 @@ class EquipmentController {
 
     async getAllEquipment(req: Request, res: Response): Promise<void> {
         try {
-            const equipment = await equipmentService.getAllEquipment();
+            // Check if category filter is provided in query
+            const { category } = req.query;
+            
+            let equipment;
+            if (category) {
+                // If category exists, filter by it
+                equipment = await equipmentService.getEquipmentByCategory(category as string);
+            } else {
+                // Otherwise, get all equipment
+                equipment = await equipmentService.getAllEquipment();
+            }
+            
             res.status(200).json(equipment);
         } catch (error: any) {
-            console.error("Create Equipment Error:", error); 
+            console.error("Get Equipment Error:", error); 
+            res.status(500).json({ error: error.message });
+        }
+    }
+
+    // ← NEW ENDPOINT: Get all categories for dropdown
+    async getCategories(req: Request, res: Response): Promise<void> {
+        try {
+            const categories = await equipmentService.getCategories();
+            res.status(200).json(categories);
+        } catch (error: any) {
             res.status(500).json({ error: error.message });
         }
     }
 
     async getTotalEquipmentCount(req: Request, res: Response): Promise<void> {
-        try{
+        try {
             const totalEquipments = await equipmentService.getTotalEquipmentCount();
-            res.status(200).json({ totalEquipments});
+            res.status(200).json({ totalEquipments });
         } catch (error: any) {
-            res.status(500).json({error: error.message});
+            res.status(500).json({ error: error.message });
         }
     }
 
