@@ -32,6 +32,7 @@ import PrototypePage from "./pages/Prototype.jsx";
 import ConsultReq from "./pages/ConsultingReq.jsx";
 import ProfPage from "./pages/Profs.jsx";
 import ServicePage from "./pages/Services.jsx";
+<<<<<<< HEAD
 import TestingServices from "./pages/TestingServices.jsx";
 import AgroTesting from "./pages/AgroTesting.jsx";
 import AgroTestingDetails from "./pages/AgroTestingDetails.jsx";
@@ -45,6 +46,10 @@ import AtmosphericPollution from "./pages/AtmosphericPollution.jsx";
 import WaterTesting from "./pages/WaterTesting.jsx";
 import FoodTesting from "./pages/FoodTesting.jsx";
 import ConstructionMaterialTesting from "./pages/ConstructionMaterialTesting.jsx";
+=======
+import FoodTesting from "./pages/testing/FoodTesting.jsx";
+import FoodTestingDetails from "./pages/testing/FoodTestingDetails.jsx";
+>>>>>>> 34743bf4b25267cfaa2febf755a24440f408d9bf
 
 const queryClient = new QueryClient();
 
@@ -60,6 +65,7 @@ const App = () => (
           <Route path="/search" element={<SearchPage />} />
           <Route path="/industries" element={<IndustryInfo />} />
           <Route path="/services" element={<ServicePage />} />
+<<<<<<< HEAD
           <Route path="/testing" element={<TestingServices />} />
           <Route path="/testing/agro-testing" element={<AgroTesting />} />
           <Route path="/agro-testing-details" element={<AgroTestingDetails />} />
@@ -73,6 +79,10 @@ const App = () => (
           <Route path="/testing/water" element={<WaterTesting />} />
           <Route path="/testing/food-testing" element={<FoodTesting />} />
           <Route path="/testing/construction-material-testing" element={<ConstructionMaterialTesting />} />
+=======
+          <Route path="/testing/food-testing" element={<FoodTesting />} />
+          <Route path="/testing/food-testing-details" element={<FoodTestingDetails />} />
+>>>>>>> 34743bf4b25267cfaa2febf755a24440f408d9bf
           <Route path="/auth" element={<Auth />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route

@@ -24,11 +24,29 @@ console.log("database url: ", process.env.MONGO_URI);
 
 app.set("trust proxy", 1);
 
-const allowOrigin = env.CLIENT_URL;
+// Support multiple origins (with and without www, http/https)
+const allowedOrigins = [
+  env.CLIENT_URL,
+  env.CLIENT_URL.replace('http://', 'https://'),
+  env.CLIENT_URL.replace('https://', 'http://'),
+  'http://localhost:8080',
+  'http://localhost:5173',
+].filter((origin, index, self) => self.indexOf(origin) === index); // Remove duplicates
+
+console.log("Allowed CORS origins:", allowedOrigins);
 
 // ✅ All-in-one CORS middleware (Express 5 safe)
 app.use((req, res, next) => {
-  res.header("Access-Control-Allow-Origin", allowOrigin);
+  const origin = req.headers.origin;
+  
+  // Check if origin is allowed
+  if (origin && allowedOrigins.includes(origin)) {
+    res.header("Access-Control-Allow-Origin", origin);
+  } else if (!origin) {
+    // Allow requests with no origin (like mobile apps, curl, Postman)
+    res.header("Access-Control-Allow-Origin", allowedOrigins[0]);
+  }
+  
   res.header("Vary", "Origin"); // good practice
   res.header("Access-Control-Allow-Credentials", "true");
   res.header(

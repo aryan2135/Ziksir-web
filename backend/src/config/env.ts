@@ -1,10 +1,10 @@
 import dotenv from "dotenv";
 dotenv.config();
 
-function getEnvVariable(key: string, optional = false): string {
+function getEnvVariable(key: string): string {
   const value = process.env[key];
+  if (key == "IS_CROSS_SITE" && !value) return "true"; // Default to true for cross-site support
   if (!value) {
-    if (optional) return "";
     throw new Error(`Missing env variable: ${key}`);
   }
   return value;
@@ -18,6 +18,6 @@ export const env = {
   SMTP_USER: getEnvVariable("SMTP_USER"),
   SMTP_PASS: getEnvVariable("SMTP_PASS"),
   NODE_ENV: getEnvVariable("NODE_ENV"),
-  IS_CROSS_SITE: getEnvVariable("IS_CROSS_SITE", true),
-  SERVER_URL: getEnvVariable("SERVER_URL", true),
+  IS_CROSS_SITE: getEnvVariable("IS_CROSS_SITE"),
+  SERVER_URL: getEnvVariable("SERVER_URL"),
 };

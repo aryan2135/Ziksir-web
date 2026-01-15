@@ -1,7 +1,7 @@
 import { sendEmail } from "./sendEmail";
 import { notificationTemplate } from "./templates/notificationTemplate";
 
-type RequestType = "booking" | "consulting" | "prototyping" | "message";
+type RequestType = "booking" | "consulting" | "prototyping" | "message" | "foodtesting";
 type Audience = "user" | "admin";
 
 type NotifyArgs = {
