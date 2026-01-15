@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet";
 import {
@@ -21,6 +21,11 @@ const Logo = ({ onClick }) => (
 const GeophysicalWorks = () => {
   const navigate = useNavigate();
   const [openDropdown, setOpenDropdown] = useState(null);
+
+  // Scroll to top on component mount
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, []);
 
   const services = {
     testing: { title: "Testing Services", items: ["Agro-Testing", "Building Materials"] },
@@ -76,6 +81,16 @@ const GeophysicalWorks = () => {
 
             <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
               Advanced subsurface investigation and geophysical surveys using state-of-the-art technology for detailed ground characterization.
+            </p>
+
+            <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
+              For more information about our services,{" "}
+              <button
+                onClick={() => navigate("/geophysical-works-details")}
+                className="text-primary hover:text-primary/80 font-semibold underline transition"
+              >
+                Click here
+              </button>
             </p>
 
             <div className="grid md:grid-cols-2 gap-8 mb-8">

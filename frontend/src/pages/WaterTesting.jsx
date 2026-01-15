@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet";
 import {
@@ -21,6 +21,11 @@ const Logo = ({ onClick }) => (
 const WaterTesting = () => {
   const navigate = useNavigate();
   const [openDropdown, setOpenDropdown] = useState(null);
+
+  // Scroll to top on component mount
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, []);
 
   const services = {
     testing: { title: "Testing Services", items: ["Agro-Testing", "Building Materials"] },
@@ -76,6 +81,16 @@ const WaterTesting = () => {
 
             <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
               Comprehensive water quality analysis and potability testing to ensure safe drinking water and environmental compliance.
+            </p>
+
+            <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
+              For more information about our services,{" "}
+              <button
+                onClick={() => navigate("/water-testing-details")}
+                className="text-primary hover:text-primary/80 font-semibold underline transition"
+              >
+                Click here
+              </button>
             </p>
 
             <div className="grid md:grid-cols-2 gap-8 mb-8">
