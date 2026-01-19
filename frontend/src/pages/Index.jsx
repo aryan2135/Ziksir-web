@@ -522,7 +522,7 @@ const ziksir = () => {
                 variant="outline"
                 size="sm"
                 className="font-semibold border-blue-700 text-blue-700 hover:bg-blue-50"
-                onClick={() => navigate("/auth")}
+                onClick={() => {window.location.href = "https://ziksir-ai--roniket24.replit.app/";}}
               >
                 Get Consultancy
               </Button>
