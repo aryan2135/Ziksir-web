@@ -24,7 +24,25 @@ const Logo = ({ onClick }) => (
 );
 
 // Desktop nav items – bump gap & font size a bit
-const ServiceNavItems = ({ services, openDropdown, setOpenDropdown }) => {
+const ServiceNavItems = ({ services, openDropdown, setOpenDropdown, navigate }) => {
+  // Mapping for navigation routes based on testing services
+  const navigationMap = {
+    "Agro-Testing": "/testing/agro-testing",
+    "Construction & Building Material Testing": "/testing/building-materials",
+    "Geotechnical Works": "/testing/geotechnical-works",
+    "Geophysical Works": "/testing/geophysical-works",
+    "Environmental Testing": "/testing/environmental-testing",
+    "Water Testing": "/testing/water",
+    "Food Testing": "/testing/food-testing",
+  };
+
+  const handleNavigation = (item) => {
+    const route = navigationMap[item];
+    if (route) {
+      navigate(route);
+    }
+  };
+
   return (
     <nav className="hidden lg:flex flex-1 items-center justify-center gap-4 text-sm font-medium">
       {Object.entries(services).map(([key, service]) => (
@@ -64,6 +82,7 @@ const ServiceNavItems = ({ services, openDropdown, setOpenDropdown }) => {
                   key={idx}
                   type="button"
                   className="w-full text-left px-4 py-2 text-xs sm:text-sm text-foreground hover:bg-accent/10 hover:text-accent transition"
+                  onClick={() => handleNavigation(item)}
                 >
                   {item}
                 </button>
@@ -566,14 +585,12 @@ export default function ServicePage() {
       iconBgColor: "bg-blue-100",
       items: [
         "Agro-Testing",
-        "Building Materials",
-        "Geotechnical works",
+        "Construction & Building Material Testing",
+        "Geotechnical Works",
         "Geophysical Works",
         "Environmental Testing",
-        "Atmospheric Pollution",
-        "Water",
+        "Water Testing",
         "Food Testing",
-        "Construction Material Testing",
       ],
     },
     consulting: {
@@ -629,6 +646,7 @@ export default function ServicePage() {
                 services={services}
                 openDropdown={openDropdown}
                 setOpenDropdown={setOpenDropdown}
+                navigate={navigate}
               />
 
               <div className="ml-3 sm:ml-4">
