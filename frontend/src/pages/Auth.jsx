@@ -138,7 +138,6 @@ const Auth = () => {
           default:
             navigate("/user");
         }
-
       } else {
         // ✅ SIGNUP LOGIC
         const otpVerified = await verifyOtp();

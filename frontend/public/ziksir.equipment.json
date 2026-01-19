@@ -1,0 +1,1133 @@
+[{
+  "_id": {
+    "$oid": "6891b704950f930d4576dae7"
+  },
+  "name": " Low-speed axial flow compressor",
+  "type": "Aerospace Department, IIT Kharagpur",
+  "equipmentLocation": "Lab A",
+  "status": "available",
+  "lastMaintenance": {
+    "$date": "2025-06-29T07:43:37.051Z"
+  },
+  "createdAt": {
+    "$date": "2025-05-07T07:43:37.051Z"
+  },
+  "updatedAt": {
+    "$date": "2025-07-08T07:43:37.051Z"
+  },
+  "descriptionFields": [
+    {
+      "key": "description",
+      "value": " This facility enables testing of advanced axial flow compressors for\n aerospace and industrial use. It allows detailed studies of airflow,\n cooling, stall, and performance, helping develop and validate next\ngeneration compressor technologies",
+      "_id": {
+        "$oid": "693acb28c07eee96cdb68b85"
+      }
+    },
+    {
+      "key": "affiliation",
+      "value": [
+        "AMU",
+        "FBI"
+      ],
+      "_id": {
+        "$oid": "693acb28c07eee96cdb68b86"
+      }
+    }
+  ],
+  "quantity": 4,
+  "available": 2,
+  "img_location": "https://i.postimg.cc/BQtKmfvW/flow-compressor.png",
+  "category": "Compressors & Turbomachinery"
+},
+{
+  "_id": {
+    "$oid": "6891b704950f930d4576dae8"
+  },
+  "name": "Contra Rotating Axial- Centrifugal\n Compressor Test Rig",
+  "type": "Aerospace Department, IIT Kharagpur",
+  "equipmentLocation": "Storage",
+  "status": "unavailable",
+  "lastMaintenance": {
+    "$date": "2025-07-25T07:43:37.051Z"
+  },
+  "createdAt": "2025-05-28T07:43:37.051Z",
+  "updatedAt": "2025-07-20T07:43:37.051Z",
+  "descriptionFields": [
+    {
+      "key": "description",
+      "value": "A unique facility for testing rotor designs, enabling proof-of-concept for\n future fighter engines. Its contra-rotating design drives smarter, more\n efficient, high-performance compressor technologies with applications\n in oil and gas processes. ",
+      "_id": {
+        "$oid": "693afa5ba885c20bd45ef875"
+      }
+    },
+    {
+      "key": "affiliation",
+      "value": [
+        "AMU",
+        "INSERM"
+      ],
+      "_id": {
+        "$oid": "693afa5ba885c20bd45ef876"
+      }
+    }
+  ],
+  "quantity": 5,
+  "available": 0,
+  "img_location": "https://i.postimg.cc/1tm3jDsC/test-rig.png",
+  "category": "Compressors & Turbomachinery"
+},
+{
+  "_id": {
+    "$oid": "6891b704950f930d4576dae9"
+  },
+  "name": "Linear cascade tunnel facility",
+  "type": "Aerospace Department, IIT Kharagpur",
+  "equipmentLocation": "Lab A",
+  "status": "unavailable",
+  "lastMaintenance": {
+    "$date": "2025-07-20T07:43:37.051Z"
+  },
+  "createdAt": "2025-06-21T07:43:37.051Z",
+  "updatedAt": "2025-07-08T07:43:37.051Z",
+  "descriptionFields": [
+    {
+      "key": "description",
+      "value": " Designed for testing compressor and turbine cascades, the facility\n features a changeable test section for precise aerodynamic and heat\n transfer studies, with advanced measurements like PIV and hot-wire\n anemometry ",
+      "_id": {
+        "$oid": "693afaf8a885c20bd45ef87a"
+      }
+    },
+    {
+      "key": "affiliation",
+      "value": [
+        "AMU",
+        "INSERM"
+      ],
+      "_id": {
+        "$oid": "693afaf8a885c20bd45ef87b"
+      }
+    }
+  ],
+  "quantity": 5,
+  "available": 0,
+  "img_location": "https://i.postimg.cc/PqVTq9mH/tunnel.png",
+  "category": "Aerodynamic Testing"
+},
+{
+  "_id": {
+    "$oid": "6891b704950f930d4576daea"
+  },
+  "name": " High and low speed pressure\n probe calibration facility",
+  "type": "Aerospace Department, IIT Kharagpur",
+  "equipmentLocation": "Lab B",
+  "status": "maintenance",
+  "lastMaintenance": {
+    "$date": "2025-07-05T07:43:37.051Z"
+  },
+  "createdAt": "2025-05-14T07:43:37.051Z",
+  "updatedAt": "2025-08-02T07:43:37.051Z",
+  "descriptionFields": [
+    {
+      "key": "description",
+      "value": " This facility fabricates and calibrates multi-hole pressure probes up\n to 50 m/s. It ensures accurate airflow measurement across wide\n angles using advanced calibration and data analysis methods.",
+      "_id": {
+        "$oid": "693afb35a885c20bd45ef87f"
+      }
+    },
+    {
+      "key": "affiliation",
+      "value": [
+        "AMU",
+        "INSERM"
+      ],
+      "_id": {
+        "$oid": "693afb35a885c20bd45ef880"
+      }
+    }
+  ],
+  "quantity": 2,
+  "available": 1,
+  "img_location": "https://i.postimg.cc/FK6z67C0/calibration.png",
+  "category": "Calibration & Instrumentation"
+},
+{
+  "_id": {
+    "$oid": "6891b704950f930d4576daeb"
+  },
+  "name": "Gas turbine film and sweeping jet cooling\n facility",
+  "type": "Aerospace Department, IIT Kharagpur",
+  "equipmentLocation": "Storage",
+  "status": "unavailable",
+  "lastMaintenance": {
+    "$date": "2025-07-18T07:43:37.051Z"
+  },
+  "createdAt": "2025-06-30T07:43:37.051Z",
+  "updatedAt": "2025-07-08T07:43:37.051Z",
+  "descriptionFields": [
+    {
+      "key": "description",
+      "value": " This facility enables advanced studies on turbine blade cooling, airflow,\n and heat transfer under engine-like conditions. It supports innovative\n cooling designs, CFD validation, and performance testing for aerospace,\n automotive, energy, and electronics industries.",
+      "_id": {
+        "$oid": "693afb5ca885c20bd45ef884"
+      }
+    },
+    {
+      "key": "affiliation",
+      "value": [
+        "AMU",
+        "FBI"
+      ],
+      "_id": {
+        "$oid": "693afb5ca885c20bd45ef885"
+      }
+    }
+  ],
+  "quantity": 2,
+  "available": 1,
+  "img_location": "https://i.postimg.cc/WbZGwP39/jet-cooling.png",
+  "category": "Cooling Systems"
+},
+{
+  "_id": {
+    "$oid": "6891b704950f930d4576daec"
+  },
+  "name": "Characteristics of Boundary Layer over\n blade surfaces",
+  "type": "Aerospace Department, IIT Kharagpur",
+  "equipmentLocation": "Lab C",
+  "status": "unavailable",
+  "lastMaintenance": {
+    "$date": "2025-07-22T07:43:37.051Z"
+  },
+  "createdAt": "2025-05-24T07:43:37.051Z",
+  "updatedAt": "2025-07-14T07:43:37.051Z",
+  "descriptionFields": [
+    {
+      "key": "description",
+      "value": "This facility studies boundary layer behavior under different pressure\n gradients, turbulence levels, and flow conditions. It supports flow control\n and blade profile optimization for better turbine performance, even in off\ndesign operations.",
+      "_id": {
+        "$oid": "693afb7ea885c20bd45ef889"
+      }
+    },
+    {
+      "key": "affiliation",
+      "value": [
+        "CIML"
+      ],
+      "_id": {
+        "$oid": "693afb7ea885c20bd45ef88a"
+      }
+    }
+  ],
+  "quantity": 5,
+  "available": 1,
+  "img_location": "https://i.postimg.cc/pXyVnDWx/blade-surfaces.png",
+  "category": "Flow Analysis"
+},
+{
+  "_id": {
+    "$oid": "69083ce2fb012f9205e3f7c5"
+  },
+  "name": "Veriti Thermal Cycler – Thermo Fisher Scientific",
+  "type": "Agricultural Department",
+  "equipmentLocation": "Lab C, IIT Kharagpur",
+  "status": "available",
+  "lastMaintenance": {
+    "$date": "2025-06-01T07:43:37.051Z"
+  },
+  "createdAt": "2025-06-01T07:43:37.051Z",
+  "updatedAt": "2025-06-01T07:43:37.051Z",
+  "quantity": 2,
+  "available": 1,
+  "descriptionFields": [
+    {
+      "_id": {
+        "$oid": "693afb9fa885c20bd45ef88e"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "693afb9fa885c20bd45ef88f"
+      }
+    }
+  ],
+  "img_location": "https://i.postimg.cc/XqF9BLGX/veriti-thermal-cylcer.jpg",
+  "category": "Molecular Biology"
+},
+{
+  "_id": {
+    "$oid": "69083de7fb012f9205e3f7c6"
+  },
+  "name": "Eppendorf Centrifuge 5804 R",
+  "type": "Agricultural Department",
+  "equipmentLocation": "Lab B, IIT Kharagpur",
+  "status": "available",
+  "lastMaintenance": {
+    "$date": "2025-06-01T07:43:37.051Z"
+  },
+  "createdAt": "2025-06-01T07:43:37.051Z",
+  "updatedAt": "2025-06-01T07:43:37.051Z",
+  "quantity": 1,
+  "available": 1,
+  "descriptionFields": [
+    {
+      "_id": {
+        "$oid": "693afbd8a885c20bd45ef893"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "693afbd8a885c20bd45ef894"
+      }
+    }
+  ],
+  "img_location": "https://i.postimg.cc/gcqVpSWB/device2full.jpg",
+  "category": "Sample Preparation"
+},
+{
+  "_id": {
+    "$oid": "69083ec6fb012f9205e3f7c7"
+  },
+  "name": "Vilber E-BOX Gel Documentation Imaging System",
+  "type": "Agricultural Department",
+  "equipmentLocation": "Lab B, IIT Kharagpur",
+  "status": "available",
+  "lastMaintenance": {
+    "$date": "2025-06-01T07:43:37.051Z"
+  },
+  "createdAt": "2025-06-01T07:43:37.051Z",
+  "updatedAt": "2025-06-01T07:43:37.051Z",
+  "quantity": 1,
+  "available": 1,
+  "descriptionFields": [
+    {
+      "_id": {
+        "$oid": "693afbfaa885c20bd45ef898"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "693afbfaa885c20bd45ef899"
+      }
+    }
+  ],
+  "img_location": "https://i.postimg.cc/LX0MgBdC/device3.jpg",
+  "category": "Imaging & Documentation"
+},
+{
+  "_id": {
+    "$oid": "69083fb5fb012f9205e3f7c8"
+  },
+  "name": "Thermo Scientific Multiskan Sky Microplate Spectrophotometer",
+  "type": "Agricultural Department",
+  "equipmentLocation": "Lab C, IIT Kharagpur",
+  "status": "available",
+  "lastMaintenance": {
+    "$date": "2025-06-01T07:43:37.051Z"
+  },
+  "createdAt": "2025-06-01T07:43:37.051Z",
+  "updatedAt": "2025-06-01T07:43:37.051Z",
+  "quantity": 1,
+  "available": 1,
+  "descriptionFields": [
+    {
+      "_id": {
+        "$oid": "693afc30a885c20bd45ef89d"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "693afc30a885c20bd45ef89e"
+      }
+    }
+  ],
+  "img_location": "https://i.postimg.cc/MHxrTnXS/device4.jpg",
+  "category": "Spectroscopy & Analysis"
+},
+{
+  "_id": {
+    "$oid": "6908406dfb012f9205e3f7c9"
+  },
+  "name": "Plant Tissue Culture Growth Rack (Fluorescent Light Shelf)",
+  "type": "Agricultural Department",
+  "equipmentLocation": "Plant Tissue Culture Room, IIT Kharagpur",
+  "status": "available",
+  "lastMaintenance": {
+    "$date": "2025-06-01T07:43:37.051Z"
+  },
+  "createdAt": "2025-06-01T07:43:37.051Z",
+  "updatedAt": "2025-06-01T07:43:37.051Z",
+  "quantity": 1,
+  "available": 1,
+  "descriptionFields": [
+    {
+      "_id": {
+        "$oid": "693afc48a885c20bd45ef8a2"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "693afc48a885c20bd45ef8a3"
+      }
+    }
+  ],
+  "img_location": "https://i.postimg.cc/3R3g0mjs/device5.jpg",
+  "category": "Plant Biotechnology"
+},
+{
+  "_id": {
+    "$oid": "693ae518c00778e7913ff0f6"
+  },
+  "name": "X-ray Photoelectron Spectroscopy Laboratory",
+  "subcategory": "X-Ray",
+  "slotDuration": "1 hour",
+  "operator": "Mr. Anirudhya Manna",
+  "internalCharges": "1000 per slot",
+  "externalCharges": "3000 + 18% GST (example variant)",
+  "notes": "2000 per slot | 3000 + 18% GST per slot | see PDF",
+  "equipmentLocation": "",
+  "status": "available",
+  "lastMaintenance": "",
+  "createdAt": "",
+  "updatedAt": "",
+  "descriptionFields": [
+    "Subcategory: X-Ray",
+    "Slot Duration: 1 hour",
+    "Operator: Mr. Anirudhya Manna",
+    "Internal Charges: 1000 per slot",
+    "External Charges: 34",
+    "Notes: 2000 per slot | 3000 + 18% GST per slot"
+  ],
+  "quantity": 1,
+  "available": 1,
+  "img_location": "https://crf.iitkgp.ac.in/assets/uploads/lab_img/xps.webp",
+  "type": "Surface Analysis"
+},
+{
+  "_id": {
+    "$oid": "693ae518c00778e7913ff0f7"
+  },
+  "name": "Field Emission Gun – Scanning Electron Microscope Laboratory (Merlin)",
+  "category": "Imaging",
+  "subcategory": "FEGSEM (Merlin)",
+  "slotDuration": "1.30 hour (1 SEM slot)",
+  "operator": "Mr. Dilip Kr. Sana, Mr. Ajay Chakrabory",
+  "internalCharges": "750 per slot",
+  "externalCharges": "2000 + 18% GST (variant)",
+  "notes": "900 per slot | 2000 + 18% GST | 3000 + 18% GST",
+  "equipmentLocation": "",
+  "status": "available",
+  "lastMaintenance": "",
+  "createdAt": "",
+  "updatedAt": "",
+  "descriptionFields": [
+    "Subcategory: FEGSEM(Merlin)",
+    "Slot Duration: 1 SEM slot = 1.30 h (max 4 samples incl. gold coating)",
+    "Operator: Mr. Dilip Kr. Sana, Mr. Ajay Chakrabory",
+    "Internal Charges: 750 per slot",
+    "External Charges: 9",
+    "Notes: 900 per slot | 2000 + 18% GST"
+  ],
+  "quantity": 1,
+  "available": 1,
+  "img_location": "https://crf.iitkgp.ac.in/assets/uploads/lab_img/field-emission-gun-scanning-electron-microscope-laboratory-merlin-.webp"
+},
+{
+  "_id": {
+    "$oid": "693ae518c00778e7913ff0f8"
+  },
+  "name": "FEGSEM Sigma 300VP",
+  "category": "Imaging",
+  "subcategory": "FEGSEM Sigma 300VP",
+  "slotDuration": "1.30 hour",
+  "operator": "Mr. Sudipta Mandal",
+  "internalCharges": "750 per slot",
+  "externalCharges": "2000 + 18% GST (variant)",
+  "notes": "900 per slot | 2000 + 18% GST",
+  "equipmentLocation": "",
+  "status": "available",
+  "lastMaintenance": "",
+  "createdAt": "",
+  "updatedAt": "",
+  "descriptionFields": [
+    "Subcategory: FEGSEM",
+    "Slot Duration: 1 SEM slot = 1.30 h (max 4 samples)",
+    "Operator: Mr. Sudipta Mandal",
+    "Internal Charges: 750 per slot",
+    "External Charges: 10",
+    "Notes: 900 per slot | 2000 + 18% GST"
+  ],
+  "quantity": 1,
+  "available": 1,
+  "img_location": "https://crf.iitkgp.ac.in/assets/uploads/lab_img/sigma-300-vp-fesem.webp"
+},
+{
+  "_id": {
+    "$oid": "693ae518c00778e7913ff0f9"
+  },
+  "name": "TEM Sample Preparation Laboratory",
+  "category": "Sample Preparation",
+  "subcategory": "TEM sample prep / Ion Miler",
+  "slotDuration": "1 sample",
+  "operator": "Mr. Tapas Pal",
+  "internalCharges": "600 per sample",
+  "externalCharges": "1000 + 18% GST (variant)",
+  "notes": "700 per sample | 1000 + 18% GST per sample | 2500 + 18% GST per sample",
+  "equipmentLocation": "",
+  "status": "available",
+  "lastMaintenance": "",
+  "createdAt": "",
+  "updatedAt": "",
+  "descriptionFields": [
+    "Subcategory: TEM",
+    "Slot Duration: 1 Sample",
+    "Operator: Mr. Tapas Pal",
+    "Internal Charges: 600 per sample",
+    "External Charges: 30",
+    "Notes: 700 per sample | 1000 + 18% GST per sample"
+  ],
+  "quantity": 1,
+  "available": 1,
+  "img_location": "https://crf.iitkgp.ac.in/assets/uploads/lab_img/tem-sample-preparation-laboratory.webp"
+},
+{
+  "_id": {
+    "$oid": "693ae518c00778e7913ff0fa"
+  },
+  "name": "Optical Microscopy and Mechanical Testing Laboratory",
+  "category": "Imaging",
+  "subcategory": "Optical Microscopy",
+  "slotDuration": "1 hour",
+  "operator": "Mr. Rajib Kundu",
+  "internalCharges": "600 per slot",
+  "externalCharges": "2400 + 18% GST (variant)",
+  "notes": "750 per slot | 2400 + 18% GST | 6000 + 18% GST",
+  "equipmentLocation": "",
+  "status": "available",
+  "lastMaintenance": "",
+  "createdAt": "",
+  "updatedAt": "",
+  "descriptionFields": [
+    "Subcategory: Optical",
+    "Slot Duration: 1 hour",
+    "Operator: Mr. Rajib Kundu",
+    "Internal Charges: 600 per slot",
+    "External Charges: 26",
+    "Notes: 750 per slot | 2400 + 18% GST"
+  ],
+  "quantity": 1,
+  "available": 1,
+  "img_location": "https://crf.iitkgp.ac.in/assets/uploads/lab_img/optical-microscopy-and-mechanical-testing-laboratory.webp"
+},
+{
+  "_id": {
+    "$oid": "693ae518c00778e7913ff0fb"
+  },
+  "name": "Non-Destructive Imaging Laboratory (X-Ray Micro-CT)",
+  "category": "Imaging",
+  "subcategory": "Micro-CT",
+  "slotDuration": "1 hour",
+  "operator": "Mr. Satyajit Debnath",
+  "internalCharges": "1600 per slot",
+  "externalCharges": "2500 + 18% GST (variant)",
+  "notes": "2000 per slot | 2500 + 18% GST | 3000 + 18% GST",
+  "equipmentLocation": "",
+  "status": "available",
+  "lastMaintenance": "",
+  "createdAt": "",
+  "updatedAt": "",
+  "descriptionFields": [
+    "Subcategory: Micro-CT",
+    "Slot Duration: 1 hour",
+    "Operator: Mr. Satyajit Debnath",
+    "Internal Charges: 1600 per slot",
+    "External Charges: 22",
+    "Notes: 2000 per slot | 2500 + 18% GST"
+  ],
+  "quantity": 1,
+  "available": 1,
+  "img_location": "https://crf.iitkgp.ac.in/assets/uploads/lab_img/non-destructive-imaging-laboratory-x-ray-micro-ct-.webp"
+},
+{
+  "_id": {
+    "$oid": "693ae518c00778e7913ff0fc"
+  },
+  "name": "Cross / Dual-beam FIB-FEG Microscopy Laboratory (FIB Lab)",
+  "category": "Metals and Alloys",
+  "subcategory": "FIB",
+  "slotDuration": "1.5 hour",
+  "operator": "Mr. Subham Yadav",
+  "internalCharges": "1200 per slot",
+  "externalCharges": "2500 + 18% GST (variant)",
+  "notes": "1500 per slot | 2500 + 18% GST",
+  "equipmentLocation": "",
+  "status": "available",
+  "lastMaintenance": "",
+  "createdAt": "",
+  "updatedAt": "",
+  "descriptionFields": [
+    "Subcategory: FIB",
+    "Slot Duration: 1.5 hour",
+    "Operator: Mr. Subham Yadav",
+    "Internal Charges: 1200 per slot",
+    "External Charges: 19",
+    "Notes: 1500 per slot | 2500 + 18% GST"
+  ],
+  "quantity": 1,
+  "available": 1,
+  "img_location": "https://crf.iitkgp.ac.in/assets/uploads/lab_img/cross-dual-beam-fib-feg-microscopy-laboratory-fib-lab-.webp"
+},
+{
+  "_id": {
+    "$oid": "693ae518c00778e7913ff0fd"
+  },
+  "name": "Nano-Indentation & Nano-Tribology Laboratory",
+  "category": "Mechanical Testing",
+  "subcategory": "Nano-Indentation",
+  "slotDuration": "1 hour",
+  "operator": "Mr. Rajib Kundu",
+  "internalCharges": "1500 per slot",
+  "externalCharges": "3000 + 18% GST (variant)",
+  "notes": "2000 per slot | 3000 + 18% GST",
+  "equipmentLocation": "",
+  "status": "available",
+  "lastMaintenance": "",
+  "createdAt": "",
+  "updatedAt": "",
+  "descriptionFields": [
+    "Subcategory: Nano-Indentation",
+    "Slot Duration: 1 hour",
+    "Operator: Mr. Rajib Kundu",
+    "Internal Charges: 1500 per slot",
+    "External Charges: 25",
+    "Notes: 2000 per slot | 3000 + 18% GST"
+  ],
+  "quantity": 1,
+  "available": 1,
+  "img_location": "https://crf.iitkgp.ac.in/assets/uploads/lab_img/nano-indentation-nano-tribology-laboratory.webp"
+},
+{
+  "_id": {
+    "$oid": "693ae518c00778e7913ff0fe"
+  },
+  "name": "Analytical Ultracentrifuge Lab",
+  "category": "Life Science Division",
+  "subcategory": "Analytical Ultracentrifuge",
+  "slotDuration": "2 hour",
+  "operator": "(not specified)",
+  "internalCharges": "500 per slot",
+  "externalCharges": "1000 + 18% GST (variant)",
+  "notes": "NA | 1000 + 18% GST per slot",
+  "equipmentLocation": "",
+  "status": "available",
+  "lastMaintenance": "",
+  "createdAt": "",
+  "updatedAt": "",
+  "descriptionFields": [
+    "Subcategory: Analytical",
+    "Slot Duration: 2 hour",
+    "Operator: (not specified)",
+    "Internal Charges: 500 per slot",
+    "External Charges: 42",
+    "Notes: 1000 + 18% GST per slot"
+  ],
+  "quantity": 1,
+  "available": 1,
+  "img_location": "https://crf.iitkgp.ac.in/assets/uploads/lab_img/analytical-ultracentrifuge-lab.webp"
+},
+{
+  "_id": {
+    "$oid": "693ae518c00778e7913ff0ff"
+  },
+  "name": "Micro Raman / Raman Spectrometer Laboratory",
+  "category": "Spectroscopy",
+  "subcategory": "Raman / Micro Raman",
+  "slotDuration": "1 / 3 / 7 hour variants",
+  "operator": "Mr. Debashis Samanta",
+  "internalCharges": "500 - 3000 depending on slot",
+  "externalCharges": "600 + 18% GST (variant)",
+  "notes": "see PDF for 1h/3h/7h slot rates",
+  "equipmentLocation": "",
+  "status": "available",
+  "lastMaintenance": "",
+  "createdAt": "",
+  "updatedAt": "",
+  "descriptionFields": [
+    "Subcategory: Raman",
+    "Slot Duration: 1 hour (and variants 3h, 7h)",
+    "Operator: Mr. Debashis Samanta",
+    "Internal Charges: 500 per slot (1h)",
+    "External Charges: 23",
+    "Notes: 550 per slot | 600 + 18% GST"
+  ],
+  "quantity": 1,
+  "available": 1,
+  "img_location": "https://crf.iitkgp.ac.in/assets/uploads/lab_img/raman-spectrometer-laboratory.webp"
+},
+{
+  "_id": {
+    "$oid": "693ae518c00778e7913ff100"
+  },
+  "name": "3D Optical Surface Profilometer Laboratory",
+  "category": "Other",
+  "subcategory": "3D Surface Profilometer",
+  "slotDuration": "1 hour",
+  "operator": "Mr. Mithun Das",
+  "internalCharges": "400 per slot",
+  "externalCharges": "500 + 18% GST (variant)",
+  "notes": "500 per slot | 500 per slot + 18% GST",
+  "equipmentLocation": "",
+  "status": "available",
+  "lastMaintenance": "",
+  "createdAt": "",
+  "updatedAt": "",
+  "descriptionFields": [
+    "Subcategory: 3D",
+    "Slot Duration: 1 hour",
+    "Operator: Mr. Mithun Das",
+    "Internal Charges: 400 per slot",
+    "External Charges: 1",
+    "Notes: 500 per slot"
+  ],
+  "quantity": 1,
+  "available": 1,
+  "img_location": "https://crf.iitkgp.ac.in/assets/uploads/lab_img/3d-optical-surface-profilometer-laboratory.webp"
+},
+{
+  "_id": {
+    "$oid": "693ae518c00778e7913ff101"
+  },
+  "name": "Real Time PCR Laboratory",
+  "category": "Life Science Division",
+  "subcategory": "Real Time PCR",
+  "slotDuration": "1 hour",
+  "operator": "Mr. Samiran Sona Gauri",
+  "internalCharges": "200 per slot",
+  "externalCharges": "600 + 18% GST (variant)",
+  "notes": "600 + 18% GST per slot",
+  "equipmentLocation": "",
+  "status": "available",
+  "lastMaintenance": "",
+  "createdAt": "",
+  "updatedAt": "",
+  "descriptionFields": [
+    "Subcategory: Real",
+    "Slot Duration: 1 hour",
+    "Operator: Mr. Samiran Sona Gauri",
+    "Internal Charges: 200 per slot",
+    "External Charges: 41",
+    "Notes: 600 + 18% GST per slot"
+  ],
+  "quantity": 1,
+  "available": 1,
+  "img_location": "https://crf.iitkgp.ac.in/assets/uploads/lab_img/real-time-pcr-laboratory.webp"
+},
+{
+  "_id": {
+    "$oid": "693ae518c00778e7913ff102"
+  },
+  "name": "Isothermal Titration Calorimetry Laboratory (ITC)",
+  "category": "Life Science Division",
+  "subcategory": "ITC",
+  "slotDuration": "2 hour",
+  "operator": "Mr. Bidhan Sing",
+  "internalCharges": "500 per slot",
+  "externalCharges": "1000 + 18% GST (variant)",
+  "notes": "1000 + 18% GST per slot",
+  "equipmentLocation": "",
+  "status": "available",
+  "lastMaintenance": "",
+  "createdAt": "",
+  "updatedAt": "",
+  "descriptionFields": [
+    "Subcategory: Isothermal",
+    "Slot Duration: 2 hour",
+    "Operator: Mr. Bidhan Sing",
+    "Internal Charges: 500 per slot",
+    "External Charges: 47",
+    "Notes: 1000 + 18% GST per slot"
+  ],
+  "quantity": 1,
+  "available": 1,
+  "img_location": "https://crf.iitkgp.ac.in/assets/uploads/lab_img/isothermal-titration-calorimetry-laboratory.webp"
+},
+{
+  "_id": {
+    "$oid": "693ae518c00778e7913ff103"
+  },
+  "name": "High Performance Liquid Chromatography Lab (HPLC)",
+  "category": "Environmental",
+  "subcategory": "HPLC",
+  "slotDuration": "1 hour",
+  "operator": "Mr. Samiran Sona Gauri",
+  "internalCharges": "250 per slot",
+  "externalCharges": "600 + 18% GST (variant)",
+  "notes": "300 per slot | 600 + 18% GST per slot",
+  "equipmentLocation": "",
+  "status": "available",
+  "lastMaintenance": "",
+  "createdAt": "",
+  "updatedAt": "",
+  "descriptionFields": [
+    "Subcategory: High",
+    "Slot Duration: 1 hour",
+    "Operator: Mr. Samiran Sona Gauri",
+    "Internal Charges: 250 per slot",
+    "External Charges: 37",
+    "Notes: 300 per slot | 600 + 18% GST"
+  ],
+  "quantity": 1,
+  "available": 1,
+  "img_location": "https://crf.iitkgp.ac.in/assets/uploads/lab_img/high-performance-liquid-chromatography-lab-hplc-.webp"
+},
+{
+  "_id": {
+    "$oid": "693ae518c00778e7913ff104"
+  },
+  "name": "Fluorescence Activated Cell Sorter Lab (FACS)",
+  "category": "Life Science Division",
+  "subcategory": "FACS",
+  "slotDuration": "1 hour",
+  "operator": "Mr. Samiran Sona Gauri",
+  "internalCharges": "500 per slot",
+  "externalCharges": "1000 + 18% GST (variant)",
+  "notes": "1000 + 18% GST per slot",
+  "equipmentLocation": "",
+  "status": "available",
+  "lastMaintenance": "",
+  "createdAt": "",
+  "updatedAt": "",
+  "descriptionFields": [
+    "Subcategory: Fluorescence",
+    "Slot Duration: 1 hour",
+    "Operator: Mr. Samiran Sona Gauri",
+    "Internal Charges: 500 per slot",
+    "External Charges: 340",
+    "Notes: 1000 + 18% GST per slot"
+  ],
+  "quantity": 1,
+  "available": 1,
+  "img_location": "https://crf.iitkgp.ac.in/assets/uploads/lab_img/fluorescence-activated-cell-sorter-lab-facs-.webp"
+},
+{
+  "_id": {
+    "$oid": "693ae518c00778e7913ff105"
+  },
+  "name": "2D – GEL Electrophoresis Laboratory",
+  "category": "Life Science Division",
+  "subcategory": "2D Gel",
+  "slotDuration": "4 hour",
+  "operator": "Mr. Bidhan Sing",
+  "internalCharges": "500 per slot",
+  "externalCharges": "1000 + 18% GST (variant)",
+  "notes": "1000 + 18% GST per slot",
+  "equipmentLocation": "",
+  "status": "available",
+  "lastMaintenance": "",
+  "createdAt": "",
+  "updatedAt": "",
+  "descriptionFields": [
+    "Subcategory: 2D",
+    "Slot Duration: 4 hour",
+    "Operator: Mr. Bidhan Sing",
+    "Internal Charges: 500 per slot",
+    "External Charges: 46",
+    "Notes: 1000 + 18% GST per slot"
+  ],
+  "quantity": 1,
+  "available": 1,
+  "img_location": "https://crf.iitkgp.ac.in/assets/uploads/lab_img/2d-gel-electrophoresis-laboratory.webp"
+},
+{
+  "_id": {
+    "$oid": "693ae518c00778e7913ff106"
+  },
+  "name": "Small Angle X-ray Scattering Laboratory",
+  "category": "Scattering",
+  "subcategory": "SAXS",
+  "slotDuration": "2 hour",
+  "operator": "Mr. Souvik Das",
+  "internalCharges": "2500 per slot",
+  "externalCharges": "4000 + 18% GST (variant)",
+  "notes": "3000 per slot | 4000 + 18% GST per slot",
+  "equipmentLocation": "",
+  "status": "available",
+  "lastMaintenance": "",
+  "createdAt": "",
+  "updatedAt": "",
+  "descriptionFields": [
+    "Subcategory: Small",
+    "Slot Duration: 2 hour",
+    "Operator: Mr. Souvik Das",
+    "Internal Charges: 2500 per slot",
+    "External Charges: 27",
+    "Notes: 3000 per slot | 4000 + 18% GST"
+  ],
+  "quantity": 1,
+  "available": 1,
+  "img_location": "https://crf.iitkgp.ac.in/assets/uploads/lab_img/small-angle-x-ray-scattering-laboratory.webp"
+},
+{
+  "_id": {
+    "$oid": "693ae518c00778e7913ff107"
+  },
+  "name": "High Resolution – XRD Laboratory",
+  "category": "Metals and Alloys",
+  "subcategory": "XRD",
+  "slotDuration": "30 min",
+  "operator": "Mr. Srikrishna Maity",
+  "internalCharges": "300 per slot",
+  "externalCharges": "1000 + 18% GST (variant)",
+  "notes": "350 per slot | 1000 + 18% GST",
+  "equipmentLocation": "",
+  "status": "available",
+  "lastMaintenance": "",
+  "createdAt": "",
+  "updatedAt": "",
+  "descriptionFields": [
+    "Subcategory: High",
+    "Slot Duration: 30 min",
+    "Operator: Mr. Srikrishna Maity",
+    "Internal Charges: 300 per slot",
+    "External Charges: 20",
+    "Notes: 350 per slot | 1000 + 18% GST"
+  ],
+  "quantity": 1,
+  "available": 1,
+  "img_location": "https://crf.iitkgp.ac.in/assets/uploads/lab_img/high-resolution-xrd-laboratory.webp"
+},
+{
+  "_id": {
+    "$oid": "693ae518c00778e7913ff108"
+  },
+  "name": "X-ray Protein Crystallography Laboratory",
+  "category": "Crystallography",
+  "subcategory": "Protein Crystallography",
+  "slotDuration": "see PDF",
+  "operator": "(see PDF)",
+  "internalCharges": "(see PDF)",
+  "externalCharges": "(see PDF)",
+  "notes": "see PDF",
+  "equipmentLocation": "",
+  "status": "available",
+  "lastMaintenance": "",
+  "createdAt": "",
+  "updatedAt": "",
+  "descriptionFields": [
+    "Subcategory: Protein Crystallography",
+    "Slot Duration: (see PDF)",
+    "Operator: (see PDF)",
+    "Internal Charges: (see PDF)",
+    "External Charges: (see PDF)"
+  ],
+  "quantity": 1,
+  "available": 1,
+  "img_location": "https://crf.iitkgp.ac.in/assets/uploads/lab_img/x-ray-protein-crystallography-laboratory.webp"
+},
+{
+  "_id": {
+    "$oid": "693ae518c00778e7913ff109"
+  },
+  "name": "Scanning Auger Nanoprobe Laboratory",
+  "category": "Surface Analysis",
+  "subcategory": "Scanning Auger Nanoprobe",
+  "slotDuration": "see PDF",
+  "operator": "(see PDF)",
+  "internalCharges": "(see PDF)",
+  "externalCharges": "(see PDF)",
+  "notes": "see PDF",
+  "equipmentLocation": "",
+  "status": "available",
+  "lastMaintenance": "",
+  "createdAt": "",
+  "updatedAt": "",
+  "descriptionFields": [
+    "Subcategory: Scanning Auger",
+    "Slot Duration: (see PDF)",
+    "Operator: (see PDF)"
+  ],
+  "quantity": 1,
+  "available": 1,
+  "img_location": "https://crf.iitkgp.ac.in/assets/uploads/lab_img/scanning-auger-nanoprobe-laboratory.webp"
+},
+{
+  "_id": {
+    "$oid": "693ae518c00778e7913ff10a"
+  },
+  "name": "Analytical Transmission Electron Microscope Laboratory (ATEM)",
+  "category": "Imaging",
+  "subcategory": "ATEM",
+  "slotDuration": "1.5 hour (without grid) / variants",
+  "operator": "Dr. Subhabrata Chakraborty",
+  "internalCharges": "1000 - 2500 depending on variant",
+  "externalCharges": "(see PDF)",
+  "notes": "1200 | 2000 +18% GST for many variants; see PDF",
+  "equipmentLocation": "",
+  "status": "available",
+  "lastMaintenance": "",
+  "createdAt": "",
+  "updatedAt": "",
+  "descriptionFields": [
+    "Subcategory: Analytical",
+    "Slot Duration: Without Grid (1.5 Hour/Slot) or With Grid variants",
+    "Operator: Dr. Subhabrata Chakraborty"
+  ],
+  "quantity": 1,
+  "available": 1,
+  "img_location": "https://crf.iitkgp.ac.in/assets/uploads/lab_img/analytical-transmission-electron-microscope-laboratory.webp"
+},
+{
+  "_id": {
+    "$oid": "693ae518c00778e7913ff10b"
+  },
+  "name": "Atomic Force Microscope Laboratory (AFM)",
+  "category": "Imaging",
+  "subcategory": "AFM",
+  "slotDuration": "3 hour",
+  "operator": "Mr. Avik Das / Mr. Saubhagya Ranjan Sahoo",
+  "internalCharges": "1500 - 2000 depending on mode",
+  "externalCharges": "2000 + 18% GST (variant)",
+  "notes": "1800 per slot (normal) | 2500 per slot (advanced) | see PDF for complete rates",
+  "equipmentLocation": "",
+  "status": "available",
+  "lastMaintenance": "",
+  "createdAt": "",
+  "updatedAt": "",
+  "descriptionFields": [
+    "Subcategory: AFM",
+    "Slot Duration: 3 hour",
+    "Operator: Mr. Avik Das / Mr. Saubhagya Ranjan Sahoo"
+  ],
+  "quantity": 1,
+  "available": 1,
+  "img_location": "https://crf.iitkgp.ac.in/assets/uploads/lab_img/atomic-force-microscope-laboratory.webp"
+},
+{
+  "_id": {
+    "$oid": "693ae518c00778e7913ff10c"
+  },
+  "name": "Micro UV Raman Spectrometer Laboratory",
+  "category": "Spectroscopy",
+  "subcategory": "Micro UV Raman",
+  "slotDuration": "90 min",
+  "operator": "Mrs. Ritashri Pradhan",
+  "internalCharges": "500 per slot",
+  "externalCharges": "1000 + 18% GST (variant)",
+  "notes": "600 per slot | 1000 + 18% GST per slot | 2500 + 18% GST per slot",
+  "equipmentLocation": "",
+  "status": "available",
+  "lastMaintenance": "",
+  "createdAt": "",
+  "updatedAt": "",
+  "descriptionFields": [
+    "Subcategory: Micro",
+    "Slot Duration: One slot = 90 min (max 6 samples)",
+    "Operator: Mrs. Ritashri Pradhan"
+  ],
+  "quantity": 1,
+  "available": 1,
+  "img_location": "https://crf.iitkgp.ac.in/assets/uploads/lab_img/micro-raman-spectrometer-laboratory.webp"
+},
+{
+  "_id": {
+    "$oid": "693ae518c00778e7913ff10d"
+  },
+  "name": "FTIR (Mid/Far IR)",
+  "category": "Spectroscopy",
+  "subcategory": "FTIR",
+  "slotDuration": "per sample (max 10 min)",
+  "operator": "Mr. Ajit Kr. Pal",
+  "internalCharges": "150 - 250 per sample",
+  "externalCharges": "250 + 18% GST (variant)",
+  "notes": "200 per sample (mid IR) | 300 per sample (far IR) + GST",
+  "equipmentLocation": "",
+  "status": "available",
+  "lastMaintenance": "",
+  "createdAt": "",
+  "updatedAt": "",
+  "descriptionFields": [
+    "Subcategory: FTIR",
+    "Slot Duration: Rate per sample (max 10 min per sample)",
+    "Operator: Mr. Ajit Kr. Pal"
+  ],
+  "quantity": 1,
+  "available": 1,
+  "img_location": "https://crf.iitkgp.ac.in/assets/uploads/lab_img/fourier-transform-infrared-spectrometer-laboratory.webp"
+},
+{
+  "_id": {
+    "$oid": "693ae518c00778e7913ff10e"
+  },
+  "name": "Nuclear Magnetic Resonance Laboratory (600 MHz)",
+  "category": "Spectroscopy",
+  "subcategory": "NMR 600 MHz",
+  "slotDuration": "1 / 5 / 10 hour variants",
+  "operator": "Mr. Surajit Mukherjee",
+  "internalCharges": "500 / 2000 / 4000",
+  "externalCharges": "1500 - 35000 + GST depending on slot (see PDF)",
+  "notes": "1500 + GST per 1h slot; higher for 5h/10h slots",
+  "equipmentLocation": "",
+  "status": "available",
+  "lastMaintenance": "",
+  "createdAt": "",
+  "updatedAt": "",
+  "descriptionFields": [
+    "Subcategory: 600",
+    "Slot Duration: 1 hour / 5 hour / 10 hour",
+    "Operator: Mr. Surajit Mukherjee"
+  ],
+  "quantity": 1,
+  "available": 1,
+  "img_location": "https://crf.iitkgp.ac.in/assets/uploads/lab_img/nuclear-magnetic-resonance-laboratory-600-mhz-.webp"
+},
+{
+  "_id": {
+    "$oid": "693ae518c00778e7913ff10f"
+  },
+  "name": "LC-MS / LC-MS/MS",
+  "category": "Environmental / Life Science",
+  "subcategory": "LC-MS / LC-MS/MS",
+  "slotDuration": "1 hour",
+  "operator": "Mr. Samiran Sona Gauri",
+  "internalCharges": "1400 - 2000 per slot",
+  "externalCharges": "2800 - 10000 + 18% GST (variants)",
+  "notes": "1800 per slot (LC-MS), 2600 per slot (LC-MS/MS) etc",
+  "equipmentLocation": "",
+  "status": "available",
+  "lastMaintenance": "",
+  "createdAt": "",
+  "updatedAt": "",
+  "descriptionFields": [
+    "Subcategory: LC-MS",
+    "Slot Duration: 1 hour",
+    "Operator: Mr. Samiran Sona Gauri"
+  ],
+  "quantity": 1,
+  "available": 1,
+  "img_location": "https://crf.iitkgp.ac.in/assets/uploads/lab_img/liquid-chromatography-ms-ms-laboratory.webp"
+},
+{
+  "_id": {
+    "$oid": "693ae518c00778e7913ff110"
+  },
+  "name": "High Resolution – Mass Spectrometry Laboratory (HRMS)",
+  "category": "Life Science Division",
+  "subcategory": "HRMS",
+  "slotDuration": "1 hour",
+  "operator": "Mr. Sudhir Kr. Moharana",
+  "internalCharges": "300 per slot",
+  "externalCharges": "2000 + GST (variant)",
+  "notes": "400 | 2000 + GST | 4000 + GST",
+  "equipmentLocation": "",
+  "status": "available",
+  "lastMaintenance": "",
+  "createdAt": "",
+  "updatedAt": "",
+  "descriptionFields": [
+    "Subcategory: High",
+    "Slot Duration: 1 slot = 1 hour",
+    "Operator: Mr. Sudhir Kr. Moharana"
+  ],
+  "quantity": 1,
+  "available": 1,
+  "img_location": "https://crf.iitkgp.ac.in/assets/uploads/lab_img/high-resolution-mass-spectrometry-laboratory-hrms-.webp"
+}]

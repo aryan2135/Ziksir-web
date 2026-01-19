@@ -8,7 +8,6 @@ class BookingController {
       const booking = await bookingService.createBooking({
         ...req.body,
       });
-
       await notifyRequestSubmitted({
         type: "booking",
         user: {
