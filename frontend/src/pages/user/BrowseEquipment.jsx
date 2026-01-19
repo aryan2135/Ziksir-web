@@ -3,6 +3,7 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Helmet } from "react-helmet";
+import equipmentStore from "@/store/equipmentStore";
 import {
   Card,
   CardHeader,
@@ -15,6 +16,8 @@ import { Input } from "@/components/ui/input";
 
 export default function BrowseEquipment() {
   const navigate = useNavigate();
+  const { setEquipmentName } = equipmentStore();
+  const [imageLoaded, setImageLoaded] = useState({});
   const [searchTerm, setSearchTerm] = useState("");
   const [equipments, setEquipments] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -69,11 +72,20 @@ export default function BrowseEquipment() {
     <>
       <Helmet>
         <title>Browse Equipment | Ziksir</title>
-        <meta name="description" content="Browse and search scientific equipment available for booking on Ziksir." />
-        <meta name="keywords" content="equipment, browse, booking, ziksir, research" />
+        <meta
+          name="description"
+          content="Browse and search scientific equipment available for booking on Ziksir."
+        />
+        <meta
+          name="keywords"
+          content="equipment, browse, booking, ziksir, research"
+        />
         <meta name="author" content="Ziksir" />
         <meta property="og:title" content="Browse Equipment | Ziksir" />
-        <meta property="og:description" content="Browse and search scientific equipment available for booking on Ziksir." />
+        <meta
+          property="og:description"
+          content="Browse and search scientific equipment available for booking on Ziksir."
+        />
         <meta property="og:type" content="website" />
       </Helmet>
 
@@ -110,17 +122,29 @@ export default function BrowseEquipment() {
                   onClick={() => setSelectedEquipment(equipment)}
                 >
                   {/* Image Section */}
-                  <div className="h-32 sm:h-40 overflow-hidden bg-gray-100">
-                    {equipment.img_location ? (
+                  <div className="h-32 sm:h-40 overflow-hidden relative bg-gray-100">
+                    {/* SHIMMER */}
+                    {!imageLoaded[equipment._id?.$oid] && (
+                      <div className="absolute inset-0 animate-pulse bg-gradient-to-r from-gray-200 via-gray-300 to-gray-200" />
+                    )}
+
+                    {/* IMAGE */}
+                    {equipment.img_location && (
                       <img
                         src={equipment.img_location}
                         alt={equipment.name}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        onLoad={() =>
+                          setImageLoaded((prev) => ({
+                            ...prev,
+                            [equipment._id?.$oid]: true,
+                          }))
+                        }
+                        className={`w-full h-full object-cover transition-opacity duration-300 ${
+                          imageLoaded[equipment._id?.$oid]
+                            ? "opacity-100"
+                            : "opacity-0"
+                        }`}
                       />
-                    ) : (
-                      <div className="flex items-center justify-center h-full text-gray-400">
-                        <i className="fas fa-cogs text-2xl sm:text-4xl"></i>
-                      </div>
                     )}
                   </div>
 
@@ -205,7 +229,7 @@ export default function BrowseEquipment() {
         open={!!selectedEquipment}
         onOpenChange={(open) => !open && setSelectedEquipment(null)}
       >
-        <Dialog.Portal>  
+        <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 bg-black bg-opacity-50 z-40" />
           <Dialog.Content
             className="fixed top-1/2 left-1/2 w-full max-w-lg sm:max-w-2xl max-h-[90vh] overflow-auto rounded-lg bg-white p-4 sm:p-6 shadow-lg
@@ -271,7 +295,10 @@ export default function BrowseEquipment() {
                 <div className="flex flex-col sm:flex-row justify-end space-y-2 sm:space-y-0 sm:space-x-4 mt-4 sm:mt-6">
                   {selectedEquipment.available > 0 ? (
                     <Button
-                      onClick={() => navigate("/user/book-slots")}
+                      onClick={() => {
+                        setEquipmentName(selectedEquipment.name);
+                        navigate("/user/book-slots");
+                      }}
                       className="w-full sm:w-auto text-sm sm:text-base"
                     >
                       <i className="fas fa-calendar-plus mr-2"></i> Book Now

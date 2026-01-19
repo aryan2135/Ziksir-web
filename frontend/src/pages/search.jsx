@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import axios from "@/api/axios";
 import { useNavigate } from "react-router-dom";
+
 import {
   Navbar,
   NavBody,
@@ -35,14 +36,23 @@ const SearchPage = () => {
   const [activeSection, setActiveSection] = useState("");
   const [selectedEquipment, setSelectedEquipment] = useState(null);
   const [showModal, setShowModal] = useState(false);
+  const [imgLoaded, setImgLoaded] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
     const fetchEquipments = async () => {
       setLoading(true);
-      const res = await axios.get("/api/equipment");
-      setEquipments(res.data);
-      setLoading(false);
+      try {
+        fetch("/ziksir.equipment.json")
+          .then((response) => response.json())
+          .then((res) => {
+            setEquipments(res);
+            setLoading(false);
+          });
+      } catch (error) {
+        console.error("Error fetching equipments:", error);
+        setLoading(false);
+      }
     };
     fetchEquipments();
   }, []);
@@ -72,6 +82,7 @@ const SearchPage = () => {
 
   // Pagination logic
   const totalPages = Math.ceil(filteredEquipments.length / PAGE_SIZE);
+
   const paginatedEquipments = filteredEquipments.slice(
     (currentPage - 1) * PAGE_SIZE,
     currentPage * PAGE_SIZE
@@ -98,7 +109,11 @@ const SearchPage = () => {
   };
 
   const getEquipmentDescription = (eq) => {
-    if (eq.description && eq.description.trim() !== "") return eq.description;
+    if (
+      eq.descriptionFields[0].value &&
+      eq.descriptionFields[0].value.trim() !== ""
+    )
+      return eq.descriptionFields[0].value;
     if (equipmentDescriptions[eq.name]) return equipmentDescriptions[eq.name];
     return "State-of-the-art equipment available for your research and prototyping needs.";
   };
@@ -213,24 +228,40 @@ const SearchPage = () => {
                       setShowModal(true);
                     }}
                   >
-                    <div className="relative">
+                    <div className="relative w-full h-48 overflow-hidden rounded-t-2xl">
+                      {/* 🔥 SHIMMER BACKGROUND */}
+                      {!imgLoaded && (
+                        <div className="absolute inset-0 animate-shimmer" />
+                      )}
+
+                      {/* 🖼 IMAGE */}
                       <img
                         src={eq.img_location || fallbackImg}
                         alt={eq.name}
-                        className="w-full h-48 object-cover rounded-t-2xl group-hover:scale-105 transition-transform"
-                        onError={(e) => (e.target.src = fallbackImg)}
+                        onLoad={() => setImgLoaded(true)}
+                        onError={(e) => {
+                          e.target.src = fallbackImg;
+                          setImgLoaded(true);
+                        }}
+                        className={`w-full h-48 object-cover transition-transform duration-300 group-hover:scale-105 ${
+                          imgLoaded ? "opacity-100" : "opacity-0"
+                        }`}
                       />
-                      <span className="absolute top-3 right-3 bg-primary text-white text-xs px-3 py-1 rounded-full shadow">
+
+                      {/* 💰 PRICE */}
+                      <span className="absolute top-3 right-3 bg-primary text-white text-xs px-3 py-1 rounded-full shadow z-10">
                         ₹{eq.price} / session
                       </span>
-                      {/* Example badge for new/popular */}
+
+                      {/* 🆕 BADGES */}
                       {eq.isNew && (
-                        <span className="absolute top-3 left-3 bg-green-500 text-white text-xs px-2 py-1 rounded-full shadow">
+                        <span className="absolute top-3 left-3 bg-green-500 text-white text-xs px-2 py-1 rounded-full shadow z-10">
                           New
                         </span>
                       )}
+
                       {eq.isPopular && (
-                        <span className="absolute top-10 left-3 bg-yellow-500 text-white text-xs px-2 py-1 rounded-full shadow">
+                        <span className="absolute top-10 left-3 bg-yellow-500 text-white text-xs px-2 py-1 rounded-full shadow z-10">
                           Popular
                         </span>
                       )}

@@ -110,10 +110,15 @@ const ziksir = () => {
   useEffect(() => {
     const fetchEquipments = async () => {
       try {
-        const res = await axios.get(
-          import.meta.env.VITE_API_URI + "/api/equipment"
-        );
-        setEquipments(res.data || []);
+        // const res = await axios.get(
+        //   import.meta.env.VITE_API_URI + "/api/equipment"
+        // );
+        fetch("/ziksir.equipment.json")
+          .then((response) => response.json())
+          .then((res) => {
+            console.log("Fetched equipments:", res);
+            setEquipments(res || []);
+          });
       } catch (err) {
         console.error("Error fetching equipments:", err);
       }
